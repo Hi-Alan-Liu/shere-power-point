@@ -4,37 +4,31 @@
 <div class="frame"><div class="bar"><p class="tab">03 · MCP × Notion</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
 <div class="pg"></div>
 <div class="head rise" style="--i:0">
-<p class="eyebrow">流程示意 · 現場再實際跑一次</p>
-<h2>你說一句話，它跑完整個流程</h2>
+<p class="live">● LIVE DEMO 1 · 切到終端機</p>
+<h2>現場：撈一筆 Notion 任務，請它解析</h2>
 </div>
 <div class="split">
 <div class="col">
 <div class="card dark rise" style="--i:1">
-<p class="num">你輸入的指令</p>
-<p class="txt">「到 Notion『開發任務』資料庫，找出指派給我、狀態是『待處理』的任務，一次處理一筆。做完開 PR，把狀態改成『待 Review』，並把完成畫面截圖上傳到任務頁。」</p>
+<p class="num">現場輸入的指令</p>
+<p class="txt">「到 Notion『開發任務』資料庫，找出指派給我、狀態是『待處理』的第一筆任務。讀完後整理成：① 需求摘要 ② 驗收條件 ③ 可能要改的檔案 ④ 需要問 PM 的問題。<b>先不要改任何東西。</b>」</p>
 </div>
 <div class="card line rise" style="--i:2">
-<p class="num">Notion 任務頁</p>
-<h3>[#128 登入頁改版]</h3>
-<div class="row">
-<p class="status todo">待處理</p>
-<p class="status done fragment">待 Review ✓ 附截圖</p>
-</div>
+<p class="num">看點</p>
+<p class="txt">它呼叫了哪些 Notion 工具？讀取前有沒有先問你？「需要問 PM 的問題」就是任務卡沒寫清楚的地方。</p>
 </div>
 </div>
 <div class="term sm pop" style="--i:2">
 <div class="tdots"><x-shape kind="ellipse" class="tdot td1"></x-shape><x-shape kind="ellipse" class="tdot td2"></x-shape><x-shape kind="ellipse" class="tdot td3"></x-shape></div>
-<p class="ln" style="--i:1"><span class="kw">●</span> 搜尋 Notion：「開發任務」資料庫</p>
-<p class="ln" style="--i:2"><span class="kw">●</span> 篩選：負責人 = 我、狀態 = 待處理</p>
-<p class="ln" style="--i:3"><span class="cm">&#160;&#160;→ 找到 [3] 筆，先處理第 1 筆</span></p>
-<p class="ln" style="--i:4"><span class="kw">●</span> 讀取任務內容與驗收條件</p>
-<p class="ln" style="--i:5"><span class="kw">●</span> 開分支、修改程式 <span class="cm">（等你按「允許」）</span></p>
-<p class="ln" style="--i:6"><span class="kw">●</span> 執行測試 <span class="ok">✓ 全部通過</span></p>
-<p class="ln" style="--i:7"><span class="kw">●</span> 開 PR，等同事審核</p>
-<p class="ln" style="--i:8"><span class="kw">●</span> 截圖完成畫面</p>
-<p class="ln" style="--i:9"><span class="kw">●</span> 更新狀態：待處理 → <span class="ok">待 Review</span></p>
-<p class="ln" style="--i:10"><span class="kw">●</span> 上傳截圖、附上 PR 連結 <span class="ok">✓</span></p>
+<p class="ln" style="--i:1"><span class="kw">●</span> notion · search「開發任務」</p>
+<p class="ln" style="--i:2"><span class="kw">●</span> notion · 篩選 負責人 = 我、待處理</p>
+<p class="ln" style="--i:3"><span class="kw">●</span> notion · fetch [#128 登入頁改版]</p>
+<p class="ln" style="--i:4"><span class="ok">① 需求摘要</span> 登入頁改新版面…</p>
+<p class="ln" style="--i:5"><span class="ok">② 驗收條件</span> 共 [3] 條</p>
+<p class="ln" style="--i:6"><span class="ok">③ 可能要改</span> 登入頁、表單元件</p>
+<p class="ln" style="--i:7"><span class="ok">④ 待確認</span> 忘記密碼要一起做嗎？</p>
+<p class="ln" style="--i:8"><span class="cm">&#160;&#160;未修改任何檔案</span></p>
 </div>
 </div>
-<aside>這頁是流程示意，任務名稱和筆數是範例；講完這頁切到終端機，實際跑一次給大家看。重點：Claude 不會自己把任務標成「已完成」，而是改成「待 Review」並附上 PR 連結，等人審核、CI 通過後才標已完成。截圖需要專案有瀏覽器工具（例如 Playwright），測試也要專案本來就有。改檔案、執行指令、寫入 Notion，Claude 都會先停下來問你。按一下會把左下的狀態切成「待 Review」。</aside>
+<aside>（約 5 分鐘）講完上一頁的五步驟，這裡先只做前兩步：讀取任務、理解需求。切到終端機，貼上左邊的指令。邊跑邊講：右邊是預期會看到的樣子，任務名稱和內容以現場那筆為準。請大家注意三件事：一、它用的是 Notion MCP 的搜尋和讀取工具；二、第一次讀取 Notion 時會停下來問你可不可以；三、最有價值的是第 ④ 點「需要問 PM 的問題」，它會指出任務卡沒寫清楚的地方，這就是下一頁「任務要寫清楚」的伏筆。結尾一句「先不要改任何東西」很重要：先讓它分析，確認方向對了再動手。課前請準備一筆真的待處理任務，內容不要有機密。</aside>
 </section>

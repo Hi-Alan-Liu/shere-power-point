@@ -154,3 +154,18 @@ h2 { margin: 0; font-size: 64px; font-weight: 900; line-height: 1.2; color: #221
 
 .fragment { opacity: 0; transform: translateY(28px); transition: opacity 500ms ease, transform 500ms ease; }
 .fragment.visible { opacity: 1; transform: translateY(0); }
+
+/* ---------- Live demo ---------- */
+.live { margin: 0; align-self: flex-start; font-size: 26px; font-weight: 700; letter-spacing: 2px; color: #FBF8F3; background: #B54A2A; padding: 8px 26px; border-radius: 22px; }
+.swatches { display: flex; gap: 16px; }
+.sw { flex: 1; height: 128px; border-radius: 16px; padding: 14px 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; }
+.sw p { margin: 0; font-size: 26px; font-weight: 700; }
+.sw .hex { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 400; }
+
+/* ---------- Team workflow ---------- */
+.grid6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+.card.step h3 { font-size: 36px; }
+.card.step .txt { font-size: 24px; }
+.loopline { width: 1616px; height: 72px; margin: -24px 0 -28px; }
+.loop-label { margin: 0; font-size: 26px; font-weight: 700; color: #B54A2A; text-align: center; }
+.card.warn { background: #FBE3DC; border: 3px solid #B54A2A; }

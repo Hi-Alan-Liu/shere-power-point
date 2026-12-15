@@ -1,0 +1,34 @@
+<section id="session-cmds" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">05 · 長任務指令</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">SESSION COMMANDS</p>
+<h2>團隊跑長任務，要會這三個指令</h2>
+</div>
+<div class="grid3" style="grid-template-columns: 1fr 1fr 1.4fr;">
+<div class="card rise" style="--i:1">
+<p class="codepill">claude -c</p>
+<p class="codepill">claude --continue</p>
+<h3>接著上次做</h3>
+<p class="txt">直接回到這個資料夾<b>最近一次</b>的對話。關掉終端機、隔天回來，接著做。</p>
+</div>
+<div class="card rise" style="--i:2">
+<p class="codepill">/resume</p>
+<p class="codepill">claude --resume</p>
+<h3>挑一段舊對話</h3>
+<p class="txt">列出以前的對話，選一段繼續。同時有好幾個任務在跑時用。</p>
+</div>
+<div class="card warn rise" style="--i:3">
+<p class="codepill">claude --dangerously-skip-permissions</p>
+<h3>全自動，不再詢問</h3>
+<p class="txt">跳過所有「允許」詢問。<b>只在測試環境或容器裡用</b>，不要接正式資料庫、客戶稿。</p>
+</div>
+</div>
+<div class="card tight line rise" style="--i:5">
+<p class="num">比較安全的做法</p>
+<p class="txt">用 <b>/permissions</b> 只允許特定工具和指令，或按 <b>Shift+Tab</b> 切到「自動接受編輯」：改檔不問，跑指令還是會問。</p>
+</div>
+<aside>（約 2 分鐘）團隊跑任務常常要好幾分鐘，甚至中途要離開，所以補三個指令。第一個 claude -c，等於 --continue，回到這個資料夾最近一次的對話，最常用。第二個 /resume，在 Claude 裡輸入，或啟動時打 claude --resume，會列出以前的對話讓你挑，適合同時有好幾個任務。第三個要特別小心：--dangerously-skip-permissions，名字裡就寫了 dangerously。它會跳過所有允許詢問，Claude 可以直接刪檔、改資料、寫入 Notion，而且你接的 MCP 是用你本人的權限。只在測試環境或 Docker 容器裡跑，不要在有正式資料的電腦上用。大部分時候用下面的替代方案就夠了：用 /permissions 把常用的安全指令加進允許清單，或 Shift+Tab 切到自動接受編輯。</aside>
+</section>

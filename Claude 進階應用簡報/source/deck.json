@@ -10,15 +10,17 @@
     "d1", "chat-vs-code", "blocks",
     "d2", "skill-what", "skill-example",
     "d3", "mcp-what", "mcp-install", "notion-flow", "notion-demo", "notion-figma", "notion-tips", "safety",
-    "d4", "statement", "term-start", "permission", "term-cheat", "figma-uses", "case", "case-result", "prompt-tips",
+    "d4", "statement", "term-start", "permission", "term-cheat", "figma-uses", "case", "case-result", "prompt-tips", "demo-figma",
+    "d5", "team-shift", "demo-team", "team-roles", "team-loop", "team-setup", "session-cmds", "team-result",
     "practice", "closing"
   ],
   "sections": {
     "s0": { "description": "開場：主題、講者與今天的路線", "start": "cover" },
     "s1": { "description": "從聊天到動手：Claude Code 與三個積木", "start": "d1" },
     "s2": { "description": "Skill：把 SOP 打包成技能", "start": "d2" },
-    "s3": { "description": "MCP × Notion：讀任務、做完、改狀態、上傳截圖", "start": "d3" },
-    "s4": { "description": "Figma × UI/UX：零基礎從終端機開始", "start": "d4" },
+    "s3": { "description": "MCP × Notion：讀任務、現場撈任務解析、串 Figma、送審核", "start": "d3" },
+    "s4": { "description": "Figma × UI/UX：零基礎從終端機開始，現場改成浮世繪風格", "start": "d4" },
+    "s6": { "description": "主管帶團隊：PM 向下分工給 Claude 團隊，現場跑完一張任務", "start": "d5" },
     "s5": { "description": "實作練習與 Q&A", "start": "practice" }
   },
   "faces": {

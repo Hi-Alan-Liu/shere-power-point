@@ -1,0 +1,41 @@
+<section id="team-setup" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">05 · 主管帶團隊</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">HOW TO SET UP</p>
+<h2>成員怎麼來？一份檔案就是一位成員</h2>
+</div>
+<div class="split">
+<div class="col">
+<div class="card tight rise" style="--i:1">
+<p class="num">/agents</p>
+<p class="txt">在 Claude 裡輸入，用問答方式建立成員，不用自己寫檔案。</p>
+</div>
+<div class="card tight rise" style="--i:2">
+<p class="num">放在哪裡</p>
+<p class="txt"><b>.claude/agents/</b>：這個專案共用，可以進 Git 給全組用<br><b>~/.claude/agents/</b>：只有你自己用</p>
+</div>
+<div class="card tight accent rise" style="--i:3">
+<p class="num">PM 由主對話擔任</p>
+<p class="txt">成員不能再派工給別的成員，所以分工都由主對話來做。</p>
+</div>
+</div>
+<div class="term sm pop" style="--i:2">
+<div class="tdots"><x-shape kind="ellipse" class="tdot td1"></x-shape><x-shape kind="ellipse" class="tdot td2"></x-shape><x-shape kind="ellipse" class="tdot td3"></x-shape></div>
+<p class="ln" style="--i:1"><span class="cm">.claude/agents/</span></p>
+<p class="ln" style="--i:2">├─ uiux-designer.md</p>
+<p class="ln" style="--i:3">├─ frontend-engineer.md</p>
+<p class="ln" style="--i:4">└─ <span class="kw">qa-tester.md</span></p>
+<p class="ln" style="--i:5"><span class="cm">---</span></p>
+<p class="ln" style="--i:6"><span class="ps">name:</span> qa-tester</p>
+<p class="ln" style="--i:7"><span class="ps">description:</span> 實作完成後，依驗收條件測試畫面並截圖</p>
+<p class="ln" style="--i:8"><span class="cm">---</span></p>
+<p class="ln" style="--i:9">你是 QA。逐條檢查驗收條件，</p>
+<p class="ln" style="--i:10">每條附上截圖，回報「通過」或</p>
+<p class="ln" style="--i:11">「退回＋原因＋重現步驟」。</p>
+</div>
+</div>
+<aside>（約 2 分鐘）成員的設定方式跟 Skill 很像：一份 Markdown 檔，上面是名字和「什麼時候找它」，下面是它的工作說明。最簡單的方式是在 Claude 裡輸入 /agents，用問答的方式建立。放在專案的 .claude/agents 可以進 Git，整組共用同一個團隊；放在個人資料夾就只有自己用。有一個限制要講：成員不能再派工給別的成員，所以「PM」一定是你正在對話的主對話。這也是為什麼剛剛的指令第一句是「你是專案經理」。對 PM 同仁的建議：把你們平常的驗收標準寫進 qa-tester 的說明書，它就會照你們的標準驗收。</aside>
+</section>

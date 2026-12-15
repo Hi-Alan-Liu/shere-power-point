@@ -165,6 +165,21 @@ h2 { margin: 0; font-size: 64px; font-weight: 900; line-height: 1.2; color: #221
 .fragment { opacity: 0; transform: translateY(28px); transition: opacity 500ms ease, transform 500ms ease; }
 .fragment.visible { opacity: 1; transform: translateY(0); }
 
+/* ---------- Live demo ---------- */
+.live { margin: 0; align-self: flex-start; font-size: 26px; font-weight: 700; letter-spacing: 2px; color: #FBF8F3; background: #B54A2A; padding: 8px 26px; border-radius: 22px; }
+.swatches { display: flex; gap: 16px; }
+.sw { flex: 1; height: 128px; border-radius: 16px; padding: 14px 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; }
+.sw p { margin: 0; font-size: 26px; font-weight: 700; }
+.sw .hex { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 400; }
+
+/* ---------- Team workflow ---------- */
+.grid6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+.card.step h3 { font-size: 36px; }
+.card.step .txt { font-size: 24px; }
+.loopline { width: 1616px; height: 72px; margin: -24px 0 -28px; }
+.loop-label { margin: 0; font-size: 26px; font-weight: 700; color: #B54A2A; text-align: center; }
+.card.warn { background: #FBE3DC; border: 3px solid #B54A2A; }
+
 
 /* ---------- Viewer (not part of the original deck) ---------- */
 html, body { margin: 0; height: 100%; background: #15131C; overflow: hidden; }
@@ -207,7 +222,7 @@ body.show-notes #hint, .still #hint { display: none; }
 <p class="eyebrow rise" style="--i:0">AI 協作進階課</p>
 <h1 class="title rise" style="--i:1">Claude <span class="hl">進階應用</span></h1>
 <p class="subtitle rise" style="--i:2">用 <span class="hl">Skill</span> 與 <span class="hl2">MCP</span>，讓 AI 直接動手把事情做完</p>
-<p class="tags rise" style="--i:3">| Claude Code | Skill | MCP | Notion | Figma |</p>
+<p class="tags rise" style="--i:3">| Claude Code | Skill | MCP | Subagent | Notion | Figma |</p>
 <hr class="rule rise" style="--i:4">
 <p class="date pop" style="--i:5">2026.12.15（二）</p>
 <p class="by rise" style="--i:6">講者：劉穎 ALAN</p>
@@ -248,38 +263,45 @@ body.show-notes #hint, .still #hint { display: none; }
 <div class="frame"><div class="bar"><p class="tab">今天的路線</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
 <div class="pg" data-n="03"></div>
 <div class="head rise" style="--i:0">
-<p class="eyebrow">AGENDA · 60 分鐘</p>
-<h2>從「聊天」走到「讓 AI 動手做」</h2>
+<p class="eyebrow">AGENDA · 60 分鐘 · 三段現場操作</p>
+<h2>從「聊天」走到「帶 AI 團隊做事」</h2>
 </div>
-<div class="grid5">
-<div class="card rise" style="--i:1">
+<div class="grid3">
+<div class="card tight rise" style="--i:1">
 <p class="num">01 · 5 分</p>
 <h3>從聊天到動手</h3>
 <p class="txt">Claude Code 和三個積木</p>
 </div>
-<div class="card rise" style="--i:2">
-<p class="num">02 · 8 分</p>
+<div class="card tight rise" style="--i:2">
+<p class="num">02 · 5 分</p>
 <h3>Skill</h3>
 <p class="txt">把 SOP 打包成技能</p>
 </div>
-<div class="card rise" style="--i:3">
-<p class="num">03 · 18 分</p>
+<div class="card tight rise" style="--i:3">
+<p class="num">03 · 14 分</p>
 <h3>MCP × Notion</h3>
-<p class="txt">讀任務、串 Figma、做完、送審核</p>
+<p class="txt">讀任務、串 Figma、送審核</p>
+<p class="tag">現場操作 ①：撈任務並解析</p>
 </div>
-<div class="card accent rise" style="--i:4">
-<p class="num">04 · 17 分</p>
+<div class="card tight rise" style="--i:4">
+<p class="num">04 · 14 分</p>
 <h3>Figma × UI/UX</h3>
 <p class="txt">零基礎，從終端機開始</p>
+<p class="tag">現場操作 ②：改成浮世繪風格</p>
 </div>
-<div class="card dark rise" style="--i:5">
-<p class="num">05 · 12 分</p>
+<div class="card tight accent rise" style="--i:5">
+<p class="num">05 · 14 分</p>
+<h3>主管帶團隊</h3>
+<p class="txt">PM 向下分工給 Claude 團隊</p>
+<p class="tag">現場操作 ③：團隊跑完一張任務</p>
+</div>
+<div class="card tight dark rise" style="--i:6">
+<p class="num">06 · 8 分</p>
 <h3>實作 &amp; Q&amp;A</h3>
 <p class="txt">大家一起動手試</p>
 </div>
 </div>
-<div class="track rise" style="--i:6"><div class="fill"></div></div>
-<aside>五段，共 60 分鐘：5 + 8 + 18 + 17 + 12。第 3 段最長，包含 Notion 流程、串接 Figma 做前端，以及審核與安全；第 4 段特別給 UI/UX 同仁。安裝已改成課前作業，所以第 5 段實作只留 12 分鐘，請大家帶已裝好環境的筆電。</aside>
+<aside>（約 1 分鐘）六段，共 60 分鐘：5 + 5 + 14 + 14 + 14 + 8。今天跟一般分享不一樣的地方是有三段現場操作，每段都在講完觀念之後馬上切到終端機實際跑：第 3 段讓 Claude 去 Notion 撈任務並解析，第 4 段把現有的 Figma 改成浮世繪風格，第 5 段是今天的重點，讓 Claude 像一個團隊一樣分工把任務做完。安裝已改成課前作業，請大家帶已裝好環境的筆電。</aside>
 </section>
 <section id="d1" class="divider" lang="zh-TW" data-transition="push">
 <div class="ring swing"></div>
@@ -361,7 +383,7 @@ body.show-notes #hint, .still #hint { display: none; }
 <p class="big rise" style="--i:0">02</p>
 <h2 class="rise" style="--i:1">Skill 技能包</h2>
 <p class="lead rise" style="--i:2">同一件事不用每次重講。寫一次，Claude 之後都照這個做法執行。</p>
-<aside>第二段，8 分鐘。Skill 是什麼、長什麼樣子、我們實際怎麼用。</aside>
+<aside>第二段，5 分鐘。Skill 是什麼、長什麼樣子、我們實際怎麼用。</aside>
 </section>
 <section id="skill-what" lang="zh-TW" data-transition="fade">
 <div class="deco-a"></div>
@@ -439,7 +461,7 @@ body.show-notes #hint, .still #hint { display: none; }
 <p class="big rise" style="--i:0">03</p>
 <h2 class="rise" style="--i:1">MCP × Notion</h2>
 <p class="lead rise" style="--i:2">讓 Claude 自己去 Notion 讀任務、把事情做完、改狀態、上傳完成截圖。</p>
-<aside>第三段，18 分鐘。MCP 是什麼與安裝（3 分）、Notion 任務流程與示範（7 分）、串接 Figma 做前端（4 分）、任務卡與審核安全（4 分）。</aside>
+<aside>第三段，14 分鐘。MCP 是什麼與安裝（3 分）、Notion 任務流程（1 分）、現場操作 ①：撈任務並解析（5 分）、串接 Figma 做前端（2 分）、任務卡與審核安全（3 分）。</aside>
 </section>
 <section id="mcp-what" lang="zh-TW" data-transition="fade">
 <div class="deco-a"></div>
@@ -558,39 +580,33 @@ body.show-notes #hint, .still #hint { display: none; }
 <div class="frame"><div class="bar"><p class="tab">03 · MCP × Notion</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
 <div class="pg" data-n="14"></div>
 <div class="head rise" style="--i:0">
-<p class="eyebrow">流程示意 · 現場再實際跑一次</p>
-<h2>你說一句話，它跑完整個流程</h2>
+<p class="live">● LIVE DEMO 1 · 切到終端機</p>
+<h2>現場：撈一筆 Notion 任務，請它解析</h2>
 </div>
 <div class="split">
 <div class="col">
 <div class="card dark rise" style="--i:1">
-<p class="num">你輸入的指令</p>
-<p class="txt">「到 Notion『開發任務』資料庫，找出指派給我、狀態是『待處理』的任務，一次處理一筆。做完開 PR，把狀態改成『待 Review』，並把完成畫面截圖上傳到任務頁。」</p>
+<p class="num">現場輸入的指令</p>
+<p class="txt">「到 Notion『開發任務』資料庫，找出指派給我、狀態是『待處理』的第一筆任務。讀完後整理成：① 需求摘要 ② 驗收條件 ③ 可能要改的檔案 ④ 需要問 PM 的問題。<b>先不要改任何東西。</b>」</p>
 </div>
 <div class="card line rise" style="--i:2">
-<p class="num">Notion 任務頁</p>
-<h3>[#128 登入頁改版]</h3>
-<div class="row">
-<p class="status todo">待處理</p>
-<p class="status done fragment">待 Review ✓ 附截圖</p>
-</div>
+<p class="num">看點</p>
+<p class="txt">它呼叫了哪些 Notion 工具？讀取前有沒有先問你？「需要問 PM 的問題」就是任務卡沒寫清楚的地方。</p>
 </div>
 </div>
 <div class="term sm pop" style="--i:2">
 <div class="tdots"><x-shape kind="ellipse" class="tdot td1"></x-shape><x-shape kind="ellipse" class="tdot td2"></x-shape><x-shape kind="ellipse" class="tdot td3"></x-shape></div>
-<p class="ln" style="--i:1"><span class="kw">●</span> 搜尋 Notion：「開發任務」資料庫</p>
-<p class="ln" style="--i:2"><span class="kw">●</span> 篩選：負責人 = 我、狀態 = 待處理</p>
-<p class="ln" style="--i:3"><span class="cm">&#160;&#160;→ 找到 [3] 筆，先處理第 1 筆</span></p>
-<p class="ln" style="--i:4"><span class="kw">●</span> 讀取任務內容與驗收條件</p>
-<p class="ln" style="--i:5"><span class="kw">●</span> 開分支、修改程式 <span class="cm">（等你按「允許」）</span></p>
-<p class="ln" style="--i:6"><span class="kw">●</span> 執行測試 <span class="ok">✓ 全部通過</span></p>
-<p class="ln" style="--i:7"><span class="kw">●</span> 開 PR，等同事審核</p>
-<p class="ln" style="--i:8"><span class="kw">●</span> 截圖完成畫面</p>
-<p class="ln" style="--i:9"><span class="kw">●</span> 更新狀態：待處理 → <span class="ok">待 Review</span></p>
-<p class="ln" style="--i:10"><span class="kw">●</span> 上傳截圖、附上 PR 連結 <span class="ok">✓</span></p>
+<p class="ln" style="--i:1"><span class="kw">●</span> notion · search「開發任務」</p>
+<p class="ln" style="--i:2"><span class="kw">●</span> notion · 篩選 負責人 = 我、待處理</p>
+<p class="ln" style="--i:3"><span class="kw">●</span> notion · fetch [#128 登入頁改版]</p>
+<p class="ln" style="--i:4"><span class="ok">① 需求摘要</span> 登入頁改新版面…</p>
+<p class="ln" style="--i:5"><span class="ok">② 驗收條件</span> 共 [3] 條</p>
+<p class="ln" style="--i:6"><span class="ok">③ 可能要改</span> 登入頁、表單元件</p>
+<p class="ln" style="--i:7"><span class="ok">④ 待確認</span> 忘記密碼要一起做嗎？</p>
+<p class="ln" style="--i:8"><span class="cm">&#160;&#160;未修改任何檔案</span></p>
 </div>
 </div>
-<aside>這頁是流程示意，任務名稱和筆數是範例；講完這頁切到終端機，實際跑一次給大家看。重點：Claude 不會自己把任務標成「已完成」，而是改成「待 Review」並附上 PR 連結，等人審核、CI 通過後才標已完成。截圖需要專案有瀏覽器工具（例如 Playwright），測試也要專案本來就有。改檔案、執行指令、寫入 Notion，Claude 都會先停下來問你。按一下會把左下的狀態切成「待 Review」。</aside>
+<aside>（約 5 分鐘）講完上一頁的五步驟，這裡先只做前兩步：讀取任務、理解需求。切到終端機，貼上左邊的指令。邊跑邊講：右邊是預期會看到的樣子，任務名稱和內容以現場那筆為準。請大家注意三件事：一、它用的是 Notion MCP 的搜尋和讀取工具；二、第一次讀取 Notion 時會停下來問你可不可以；三、最有價值的是第 ④ 點「需要問 PM 的問題」，它會指出任務卡沒寫清楚的地方，這就是下一頁「任務要寫清楚」的伏筆。結尾一句「先不要改任何東西」很重要：先讓它分析，確認方向對了再動手。課前請準備一筆真的待處理任務，內容不要有機密。</aside>
 </section>
 <section id="notion-figma" lang="zh-TW" data-transition="fade">
 <div class="deco-a"></div>
@@ -712,7 +728,7 @@ body.show-notes #hint, .still #hint { display: none; }
 <p class="big rise" style="--i:0">04</p>
 <h2 class="rise" style="--i:1">Figma × UI/UX</h2>
 <p class="lead rise" style="--i:2">給 UI/UX 同仁：從沒打開過終端機也沒關係，我們從第一步開始。</p>
-<aside>第四段，17 分鐘，今天的重點。課前作業與允許畫面快速帶過（4 分）、三種用法與案例（9 分）、好指令公式（4 分）。對象是完全沒碰過 Claude 的 UI/UX 同仁。目標不是學程式，而是學會「用說的」讓 Claude 改 Figma。</aside>
+<aside>第四段，14 分鐘。課前作業與允許畫面快速帶過（3 分）、三種用法與案例（4 分）、好指令公式（2 分）、現場操作 ②：改成浮世繪風格（5 分）。對象是完全沒碰過 Claude 的 UI/UX 同仁。目標不是學程式，而是學會「用說的」讓 Claude 改 Figma。</aside>
 </section>
 <section id="statement" class="statement" lang="zh-TW" data-transition="fade">
 <div class="st-c1 pop" style="--i:3"></div>
@@ -942,13 +958,282 @@ body.show-notes #hint, .still #hint { display: none; }
 </div>
 <aside>這個公式跟寫設計需求單一樣。先講模糊的例子，問大家 Claude 會怎麼改；再點出清楚的版本。最後一句「其他不要動」很重要，可以避免它順手改到別的地方。</aside>
 </section>
+<section id="demo-figma" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">04 · Figma × UI/UX</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="27"></div>
+<div class="head rise" style="--i:0">
+<p class="live">● LIVE DEMO 2 · 切到終端機</p>
+<h2>現場：把現有 Figma 改成浮世繪風格</h2>
+</div>
+<div class="split">
+<div class="card dark rise" style="--i:1">
+<p class="num">現場輸入的指令</p>
+<p class="txt">「把『首頁』Frame 複製到新頁面『浮世繪版』，<b>原稿不要動</b>。改成日本浮世繪風格：配色用靛青、朱紅、和紙米色、墨黑；標題換成明朝體；背景加上青海波紋路；按鈕改成印章感的方角。<b>顏色用變數改，不要寫死</b>。做完截圖給我看。」</p>
+<p class="small" style="color:#CFC8DA">目標＋範圍＋規格＋限制，四個都有</p>
+</div>
+<div class="col">
+<div class="swatches pop" style="--i:2">
+<div class="sw" style="background:#1F3A5F"><p style="color:#F3E9D2">靛青</p><p class="hex" style="color:#F3E9D2">#1F3A5F</p></div>
+<div class="sw" style="background:#C0392B"><p style="color:#F3E9D2">朱紅</p><p class="hex" style="color:#F3E9D2">#C0392B</p></div>
+<div class="sw" style="background:#F3E9D2; border:3px solid #E3D6C6"><p style="color:#2B2B2B">和紙</p><p class="hex" style="color:#2B2B2B">#F3E9D2</p></div>
+<div class="sw" style="background:#2B2B2B"><p style="color:#F3E9D2">墨黑</p><p class="hex" style="color:#F3E9D2">#2B2B2B</p></div>
+</div>
+<p class="eyebrow rise" style="--i:3">看點</p>
+<ul class="list rise" style="--i:4">
+<li>先複製到新頁面，原稿完全不動</li>
+<li>改的是變數，所有元件一起換色</li>
+<li>字體、紋路、按鈕形狀一次到位</li>
+<li>不滿意就接著說「再更有版畫感一點」</li>
+</ul>
+</div>
+</div>
+<aside>（約 5 分鐘）這頁一出來就切到終端機。先說：剛剛學了好指令公式，現在用它下一個真的指令。貼上左邊的指令後，請大家看三件事：一、它先複製 Frame 到新頁面，原稿不動；二、它改的是顏色變數，所以職缺卡、按鈕、導覽列會一起變色；三、它每次要改 Figma 前都會停下來問，我按允許。等待時可以問台下：「如果是你，還會想加什麼規格？」跑完後切到 Figma，左右並排原稿和浮世繪版。再示範一次迭代：「再更有版畫感一點，標題加粗、加上落款印章」。如果現場網路或 Figma 卡住，改播事先錄好的影片。</aside>
+</section>
+<section id="d5" class="divider" lang="zh-TW" data-transition="push">
+<div class="ring swing"></div>
+<div class="ring-dot pop" style="--i:5"></div>
+<div class="ring-dot2 pop" style="--i:7"></div>
+<p class="big rise" style="--i:0">05</p>
+<h2 class="rise" style="--i:1">主管帶團隊</h2>
+<p class="lead rise" style="--i:2">不是派工給一位員工，而是交給一個 Claude 團隊：專案經理向下分工，大家自己跑完。</p>
+<aside>第五段，14 分鐘，今天的新觀念。觀念 1 分、啟動現場操作 3（2 分）、角色與流程（4 分）、怎麼設定與長任務指令（4 分）、回來驗收（3 分）。過場一句話：前面都是「你下一句，它做一件事」，接下來要換成「你交代目標，它帶一個團隊做完」。</aside>
+</section>
+<section id="team-shift" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">05 · 主管帶團隊</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="29"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">MINDSET SHIFT</p>
+<h2>從「派工給員工」到「交給一個團隊」</h2>
+</div>
+<div class="grid2">
+<div class="card line rise" style="--i:1">
+<p class="tag">一對一：你 → 一位員工</p>
+<h3>你盯著每一步</h3>
+<ul class="list">
+<li>你下一句，它做一件事</li>
+<li>做完你檢查，再下下一句</li>
+<li>你就是整條流程的瓶頸</li>
+</ul>
+</div>
+<div class="card accent rise" style="--i:3">
+<p class="tag">主管對團隊：你 → PM → 團隊</p>
+<h3>你只管目標和驗收</h3>
+<ul class="list">
+<li>交代目標與驗收條件</li>
+<li>PM 自己分工給 UI/UX、工程師、QA</li>
+<li>有問題團隊內部來回，最後回報你</li>
+</ul>
+</div>
+</div>
+<p class="lead rise" style="--i:5">你從<b>「盯每一步的人」</b>，變成<span class="hl"><b>「帶團隊的人」</b></span>。</p>
+<aside>（約 1 分鐘）用大家熟悉的職場比喻：新主管最常犯的錯，是每件事都自己盯，結果自己變成瓶頸。用 Claude 也一樣。左邊是我們前面一直在做的事：一句指令、一個動作。右邊是今天要學的：你只對 PM 交代「要做到什麼、怎樣算完成」，PM 會自己找 UI/UX、工程師、QA 分工，做錯了內部退回重做，最後只把結果交給你。講完這頁不要停，直接下一頁開跑現場操作，讓它在背景跑，我們邊講邊等。</aside>
+</section>
+<section id="demo-team" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">05 · 主管帶團隊</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="30"></div>
+<div class="head rise" style="--i:0">
+<p class="live">● LIVE DEMO 3 · 先開跑，最後回來看</p>
+<h2>現場：把任務交給 PM，讓團隊自己跑</h2>
+</div>
+<div class="split">
+<div class="card dark rise" style="--i:1">
+<p class="num">現場輸入的指令</p>
+<p class="txt">「你是專案經理。讀 Notion 任務 #128，帶團隊完成：</p>
+<p class="txt">1. 請 uiux-designer 讀 Figma，和你訂出畫面規格<br>2. 交給 frontend-engineer 實作<br>3. 交給 qa-tester 依驗收條件測試並截圖<br>4. 沒過就退回工程師修，最多 3 輪<br>5. 通過後開 PR，Notion 狀態改『待 Review』，截圖整理後上傳到任務頁</p>
+<p class="txt">每完成一步，用一句話回報。」</p>
+</div>
+<div class="grid2" style="gap:20px">
+<div class="card tight rise" style="--i:3"><p class="num">PM 先拆工作</p><p class="txt">先列出分工計畫，再一個一個派出去</p></div>
+<div class="card tight rise" style="--i:4"><p class="num">成員各做各的</p><p class="txt">每位成員有獨立對話，只把結果交回 PM</p></div>
+<div class="card tight rise" style="--i:5"><p class="num">沒過就退回</p><p class="txt">QA 不通過，PM 自動退回工程師重做</p></div>
+<div class="card tight accent rise" style="--i:6"><p class="num">最後回到 Notion</p><p class="txt">PR 連結、狀態、整理好的截圖</p></div>
+</div>
+</div>
+<aside>（約 2 分鐘）這段會跑好幾分鐘，所以現在先開跑，講完後面四頁再回來看。切到終端機，貼上左邊的指令。強調第一句「你是專案經理」：主對話就是 PM，uiux-designer、frontend-engineer、qa-tester 是我事先設定好的三個 Subagent，等一下會說怎麼設定。確認它開始列分工計畫後就切回簡報。提醒：需要的工具課前已經加進允許清單，所以它不會每一步都停下來問；但寫入 Notion 和開 PR 還是會問我。如果現場跑太久或失敗，最後一頁改用事先錄好的結果。</aside>
+</section>
+<section id="team-roles" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">05 · 主管帶團隊</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="31"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">THE TEAM</p>
+<h2>一個 PM，帶三位成員</h2>
+</div>
+<div class="grid4">
+<div class="card accent rise" style="--i:1">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-6.5A8 8 0 1 1 21 12z"/></svg>
+<p class="tag">Notion MCP</p>
+<h3>專案經理</h3>
+<p class="txt">讀任務、拆工作、分派、彙整回報。由主對話擔任。</p>
+</div>
+<div class="card rise" style="--i:2">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+<p class="tag">Figma MCP</p>
+<h3>UI/UX 設計師</h3>
+<p class="txt">讀設計稿、訂畫面規格，實作後對照 Figma 驗收。</p>
+</div>
+<div class="card rise" style="--i:3">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6"/><path d="M16 6l6 6-6 6"/></svg>
+<p class="tag">專案程式碼</p>
+<h3>前端工程師</h3>
+<p class="txt">照規格用現有元件與 Token 實作，跑測試。</p>
+</div>
+<div class="card rise" style="--i:4">
+<svg class="ico teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
+<p class="tag">瀏覽器工具</p>
+<h3>QA 測試</h3>
+<p class="txt">逐條跑驗收條件、截圖，回報通過或退回。</p>
+</div>
+</div>
+<p class="lead rise" style="--i:6">每位成員是一個 <span class="hl"><b>Subagent</b></span>：有自己的說明書、工具和獨立的對話，做完只把結果交回 PM。</p>
+<aside>（約 2 分鐘）介紹團隊成員。PM 就是你正在對話的那個 Claude，它手上有 Notion MCP。另外三位是 Subagent，可以想成「有專長的同事」：UI/UX 會用 Figma MCP 讀設計稿，工程師負責寫程式，QA 用瀏覽器工具（例如 Playwright）實際點畫面、截圖。為什麼要拆成不同成員？一、每個人有自己的說明書，專心做一件事比較準；二、每個人有獨立的對話，不會把 PM 的對話塞爆；三、驗收的人和實作的人分開，比較抓得到錯。跟真實團隊的道理一樣。</aside>
+</section>
+<section id="team-loop" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">05 · 主管帶團隊</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="32"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">TEAM WORKFLOW</p>
+<h2>一張任務卡，團隊跑完一整輪</h2>
+</div>
+<div class="grid6">
+<div class="card tight step rise" style="--i:1"><p class="num">01 · PM</p><h3>派工</h3><p class="txt">讀 Notion 任務，拆成分工計畫</p></div>
+<div class="card tight step rise" style="--i:2"><p class="num">02 · PM×UI</p><h3>討論</h3><p class="txt">對齊畫面規格與驗收條件</p></div>
+<div class="card tight step rise" style="--i:3"><p class="num">03 · 工程師</p><h3>實作</h3><p class="txt">用現有元件寫出畫面</p></div>
+<div class="card tight step rise" style="--i:4"><p class="num">04 · UI/UX</p><h3>驗收</h3><p class="txt">截圖和 Figma 對照</p></div>
+<div class="card tight step rise" style="--i:5"><p class="num">05 · QA</p><h3>測試</h3><p class="txt">逐條跑驗收條件</p></div>
+<div class="card tight step accent rise" style="--i:6"><p class="num">06 · PM</p><h3>回報</h3><p class="txt">開 PR、改狀態、上傳截圖</p></div>
+</div>
+<svg class="loopline fade" style="--i:8" width="1616" height="72" viewBox="0 0 1616 72" aria-label="從第 4、5 步拉回第 3 步的箭頭：驗收或測試沒過就退回實作">
+<path d="M1214 4 V44 H398 V14" fill="none" stroke="#B54A2A" stroke-width="5" stroke-dasharray="14 10"/>
+<path d="M384 22 L398 2 L412 22 Z" fill="#B54A2A"/>
+</svg>
+<p class="loop-label rise" style="--i:9">驗收或測試沒過 → 退回實作重做（最多 3 輪）</p>
+<div class="card tight line rise" style="--i:10">
+<p class="num">MCP 延伸：整理截圖上傳 Notion</p>
+<p class="txt">QA 的截圖由 PM 整理（桌機、手機、修正前後），透過 Notion MCP 上傳到任務頁，PM 和主管打開就看得到。</p>
+</div>
+<aside>（約 2 分鐘）這是你們專案經理平常帶團隊的流程，現在讓 Claude 團隊照著跑。從左到右講：PM 派工、和 UI/UX 討論規格、工程師實作、UI/UX 對照 Figma 驗收、QA 跑驗收條件測試、PM 回報。重點是下面那條虛線：驗收或測試沒過，PM 會把問題退回給工程師重做，這個來回不需要你介入。一定要設「最多 3 輪」，不然它可能一直修下去；超過 3 輪就停下來找你。最下面是 MCP 的延伸用法：截圖不是丟在本機，而是整理好上傳到 Notion 任務頁，PM 或主管打開 Notion 就能驗收。</aside>
+</section>
+<section id="team-setup" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">05 · 主管帶團隊</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="33"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">HOW TO SET UP</p>
+<h2>成員怎麼來？一份檔案就是一位成員</h2>
+</div>
+<div class="split">
+<div class="col">
+<div class="card tight rise" style="--i:1">
+<p class="num">/agents</p>
+<p class="txt">在 Claude 裡輸入，用問答方式建立成員，不用自己寫檔案。</p>
+</div>
+<div class="card tight rise" style="--i:2">
+<p class="num">放在哪裡</p>
+<p class="txt"><b>.claude/agents/</b>：這個專案共用，可以進 Git 給全組用<br><b>~/.claude/agents/</b>：只有你自己用</p>
+</div>
+<div class="card tight accent rise" style="--i:3">
+<p class="num">PM 由主對話擔任</p>
+<p class="txt">成員不能再派工給別的成員，所以分工都由主對話來做。</p>
+</div>
+</div>
+<div class="term sm pop" style="--i:2">
+<div class="tdots"><x-shape kind="ellipse" class="tdot td1"></x-shape><x-shape kind="ellipse" class="tdot td2"></x-shape><x-shape kind="ellipse" class="tdot td3"></x-shape></div>
+<p class="ln" style="--i:1"><span class="cm">.claude/agents/</span></p>
+<p class="ln" style="--i:2">├─ uiux-designer.md</p>
+<p class="ln" style="--i:3">├─ frontend-engineer.md</p>
+<p class="ln" style="--i:4">└─ <span class="kw">qa-tester.md</span></p>
+<p class="ln" style="--i:5"><span class="cm">---</span></p>
+<p class="ln" style="--i:6"><span class="ps">name:</span> qa-tester</p>
+<p class="ln" style="--i:7"><span class="ps">description:</span> 實作完成後，依驗收條件測試畫面並截圖</p>
+<p class="ln" style="--i:8"><span class="cm">---</span></p>
+<p class="ln" style="--i:9">你是 QA。逐條檢查驗收條件，</p>
+<p class="ln" style="--i:10">每條附上截圖，回報「通過」或</p>
+<p class="ln" style="--i:11">「退回＋原因＋重現步驟」。</p>
+</div>
+</div>
+<aside>（約 2 分鐘）成員的設定方式跟 Skill 很像：一份 Markdown 檔，上面是名字和「什麼時候找它」，下面是它的工作說明。最簡單的方式是在 Claude 裡輸入 /agents，用問答的方式建立。放在專案的 .claude/agents 可以進 Git，整組共用同一個團隊；放在個人資料夾就只有自己用。有一個限制要講：成員不能再派工給別的成員，所以「PM」一定是你正在對話的主對話。這也是為什麼剛剛的指令第一句是「你是專案經理」。對 PM 同仁的建議：把你們平常的驗收標準寫進 qa-tester 的說明書，它就會照你們的標準驗收。</aside>
+</section>
+<section id="session-cmds" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">05 · 長任務指令</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="34"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">SESSION COMMANDS</p>
+<h2>團隊跑長任務，要會這三個指令</h2>
+</div>
+<div class="grid3" style="grid-template-columns: 1fr 1fr 1.4fr;">
+<div class="card rise" style="--i:1">
+<p class="codepill">claude -c</p>
+<p class="codepill">claude --continue</p>
+<h3>接著上次做</h3>
+<p class="txt">直接回到這個資料夾<b>最近一次</b>的對話。關掉終端機、隔天回來，接著做。</p>
+</div>
+<div class="card rise" style="--i:2">
+<p class="codepill">/resume</p>
+<p class="codepill">claude --resume</p>
+<h3>挑一段舊對話</h3>
+<p class="txt">列出以前的對話，選一段繼續。同時有好幾個任務在跑時用。</p>
+</div>
+<div class="card warn rise" style="--i:3">
+<p class="codepill">claude --dangerously-skip-permissions</p>
+<h3>全自動，不再詢問</h3>
+<p class="txt">跳過所有「允許」詢問。<b>只在測試環境或容器裡用</b>，不要接正式資料庫、客戶稿。</p>
+</div>
+</div>
+<div class="card tight line rise" style="--i:5">
+<p class="num">比較安全的做法</p>
+<p class="txt">用 <b>/permissions</b> 只允許特定工具和指令，或按 <b>Shift+Tab</b> 切到「自動接受編輯」：改檔不問，跑指令還是會問。</p>
+</div>
+<aside>（約 2 分鐘）團隊跑任務常常要好幾分鐘，甚至中途要離開，所以補三個指令。第一個 claude -c，等於 --continue，回到這個資料夾最近一次的對話，最常用。第二個 /resume，在 Claude 裡輸入，或啟動時打 claude --resume，會列出以前的對話讓你挑，適合同時有好幾個任務。第三個要特別小心：--dangerously-skip-permissions，名字裡就寫了 dangerously。它會跳過所有允許詢問，Claude 可以直接刪檔、改資料、寫入 Notion，而且你接的 MCP 是用你本人的權限。只在測試環境或 Docker 容器裡跑，不要在有正式資料的電腦上用。大部分時候用下面的替代方案就夠了：用 /permissions 把常用的安全指令加進允許清單，或 Shift+Tab 切到自動接受編輯。</aside>
+</section>
+<section id="team-result" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">05 · 主管帶團隊</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="35"></div>
+<div class="head rise" style="--i:0">
+<p class="live">● LIVE DEMO 3 · 回來看結果</p>
+<h2>打開 Notion，驗收團隊交回來的東西</h2>
+</div>
+<div class="grid2">
+<div class="card line rise" style="--i:1">
+<svg class="ico teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+<h3>驗收清單</h3>
+<ul class="list">
+<li>狀態變成「待 Review」</li>
+<li>附上 PR 連結</li>
+<li>截圖已整理上傳：桌機、手機</li>
+<li>QA 測了幾輪、退回過什麼</li>
+</ul>
+</div>
+<div class="card accent rise" style="--i:3">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+<h3>最後簽核的還是人</h3>
+<p class="txt">看 PR 的修改、看截圖，沒問題才標「已完成」。團隊做得再好，你仍然是負責驗收的主管。</p>
+<p class="quote">還沒跑完？切回終端機看進度，或用 <b>/resume</b> 回到那段對話</p>
+</div>
+</div>
+<aside>（約 3 分鐘）回到終端機看團隊跑到哪。如果跑完了，先念它最後的回報：分了幾件工作、QA 退回過幾次、為什麼退回。再打開 Notion 任務頁，照左邊清單一項一項驗：狀態、PR 連結、整理好的截圖。強調右邊：團隊做得再好，最後按「已完成」的還是人，這跟真實團隊一樣。如果還沒跑完，就順便示範剛學的指令：開新終端機視窗用 /resume 看進度。現場失敗就打開事先跑好的那張任務卡。</aside>
+</section>
 <section id="practice" lang="zh-TW" data-transition="fade">
 <div class="deco-a"></div>
 <div class="deco-b"></div>
 <div class="frame"><div class="bar"><p class="tab">05 · 實作練習</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
-<div class="pg" data-n="27"></div>
+<div class="pg" data-n="36"></div>
 <div class="head rise" style="--i:0">
-<p class="eyebrow">HANDS-ON · 12 分鐘（含 Q&amp;A）</p>
+<p class="eyebrow">HANDS-ON · 8 分鐘（含 Q&amp;A）</p>
 <h2>現在換你動手</h2>
 </div>
 <div class="grid3">
@@ -972,21 +1257,22 @@ body.show-notes #hint, .still #hint { display: none; }
 </div>
 </div>
 <p class="small rise" style="--i:2">練習檔連結：[待補 Figma 連結]　·　改壞了沒關係：Figma 版本歷史可以還原　·　卡住就舉手</p>
-<aside>一次點出一個練習。練習 1 只要能進 claude 就算成功。練習 2 的練習檔請課前準備好並分享給大家。練習 3 是重點：改的是變數，不是直接改色碼，這樣才會整份檔案一起更新，也順便帶到設計系統的觀念。改完請大家打開 Figma 的變數面板，看值有沒有變、哪些元件跟著變。用練習檔，不要拿正式稿試。</aside>
+<aside>時間只剩 8 分鐘，現場做練習 1，練習 2、3 當課後作業。一次點出一個練習。練習 1 只要能進 claude 就算成功。練習 2 的練習檔請課前準備好並分享給大家。練習 3 是重點：改的是變數，不是直接改色碼，這樣才會整份檔案一起更新，也順便帶到設計系統的觀念。改完請大家打開 Figma 的變數面板，看值有沒有變、哪些元件跟著變。用練習檔，不要拿正式稿試。</aside>
 </section>
 <section id="closing" class="divider" lang="zh-TW" data-transition="fade">
 <div class="ring swing"></div>
 <div class="ring-dot pop" style="--i:5"></div>
 <div class="ring-dot2 pop" style="--i:7"></div>
 <p class="big rise" style="--i:0">Q&amp;A</p>
-<h2 class="rise" style="--i:1">今天帶走三件事</h2>
+<h2 class="rise" style="--i:1">今天帶走四件事</h2>
 <ol class="list rise" style="--i:2; color:#CFC8DA; font-size:34px;">
 <li><b>Skill</b>：重複的事寫成 SOP，Claude 照著做</li>
 <li><b>MCP</b>：接上 Notion、Figma，讓 Claude 直接動手</li>
-<li><b>你的角色</b>：把需求說清楚，負責審核結果</li>
+<li><b>團隊</b>：交給 PM 分工，不是一句一句盯</li>
+<li><b>你的角色</b>：把目標說清楚，負責最後驗收</li>
 </ol>
 <p class="lead rise" style="--i:4">過去的分享簡報：<a href="https://github.com/Hi-Alan-Liu/shere-power-point" style="color:#F2A07B">github.com/Hi-Alan-Liu/shere-power-point</a></p>
-<aside>收尾，回顧三個重點，開放提問。可以鼓勵大家這週就挑一個重複性的工作，試著交給 Claude。</aside>
+<aside>（Q&amp;A 時間）收尾，回顧四個重點：Skill 是 SOP，MCP 是系統帳號，團隊是分工，你是主管。給大家一個這週的小作業：挑一件每週都在做的重複工作，先寫成一份任務卡，試著交給 Claude；PM 同仁可以試著把一張任務卡交給「PM＋成員」的團隊跑一次。簡報、講稿和這次的示範指令都會放在 GitHub。開放提問。</aside>
 </section>
 </div>
 <p id="notes"></p>
