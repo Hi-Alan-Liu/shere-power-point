@@ -1,0 +1,42 @@
+<section id="notion-figma" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">03 · Notion × Figma × 前端</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">給工程同仁 · 兩個 MCP 串起來</p>
+<h2>從 Notion 任務，讀 Figma 設計，做成前端</h2>
+</div>
+<div class="grid4">
+<div class="card rise" style="--i:2">
+<p class="tag">Notion MCP</p>
+<p class="num">STEP 1</p>
+<h3>讀任務</h3>
+<p class="txt">拿到描述、驗收條件，和任務裡貼的 Figma 連結</p>
+</div>
+<div class="card rise" style="--i:4">
+<p class="tag">Figma MCP</p>
+<p class="num">STEP 2</p>
+<h3>讀設計</h3>
+<p class="txt">版面結構、樣式、用到的變數，加上畫面截圖</p>
+</div>
+<div class="card rise" style="--i:6">
+<p class="tag">專案程式碼</p>
+<p class="num">STEP 3</p>
+<h3>寫成前端</h3>
+<p class="txt">用專案現有元件與 Token 實作，再截圖和 Figma 比對</p>
+</div>
+<div class="card accent rise" style="--i:8">
+<p class="tag">Git + Notion</p>
+<p class="num">STEP 4</p>
+<h3>開 PR 回報</h3>
+<p class="txt">狀態改「待 Review」，附上 PR 連結與截圖</p>
+</div>
+</div>
+<div class="grid3">
+<div class="card tight line rise" style="--i:9"><p class="num">連結要指到畫面</p><p class="txt">對 Frame 按右鍵「複製連結」，帶 node-id</p></div>
+<div class="card tight line rise" style="--i:10"><p class="num">程式碼只是參考</p><p class="txt">指令寫明「用我們的元件和 Token」</p></div>
+<div class="card tight line rise" style="--i:11"><p class="num">Token 名稱一致</p><p class="txt">Figma 變數和程式 Token 對得上，Claude 才能直接對應</p></div>
+</div>
+<aside>這頁給前端同仁：同一次對話裡，Notion MCP 負責讀任務，Figma MCP 負責讀設計，Claude 再依專案的元件和 Token 寫成程式。三個注意：一、Notion 裡貼的 Figma 連結要帶 node-id，只給整份檔案 Claude 不知道要做哪一塊；二、Figma MCP 給的程式碼預設偏 React + Tailwind，只是參考，要在指令裡說清楚用我們自己的元件，有設定 Code Connect 會更準；三、Figma 變數和程式 Token 名稱一致，設計與前端的交接才不會走樣。另外工程師自己的 Figma 帳號要看得到該檔案，MCP 使用額度依方案與座位類型而定，請以 Figma 官方說明為準。範例指令：「讀 Notion 任務 #128，照裡面的 Figma 連結做出登入頁，用專案現有元件，做完開 PR 並把狀態改成待 Review。」</aside>
+</section>

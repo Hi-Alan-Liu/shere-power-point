@@ -1,0 +1,41 @@
+<section id="skill-what" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">02 · Skill</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">WHAT IS A SKILL</p>
+<h2>一個資料夾 + 一份 SKILL.md</h2>
+</div>
+<div class="split">
+<div class="col">
+<div class="card tight rise" style="--i:1">
+<p class="num">name / description</p>
+<p class="txt">告訴 Claude 這個技能叫什麼、什麼時候該用。說到相關的事，它會自己載入。</p>
+</div>
+<div class="card tight rise" style="--i:2">
+<p class="num">/技能名稱</p>
+<p class="txt">也可以手動呼叫，例如輸入 <b>/weekly-report</b>。</p>
+</div>
+<div class="card tight rise" style="--i:3">
+<p class="num">附檔</p>
+<p class="txt">可以放範本、範例、腳本，Claude 執行時一起參考。</p>
+</div>
+</div>
+<div class="term sm pop" style="--i:2">
+<div class="tdots"><x-shape kind="ellipse" class="tdot td1"></x-shape><x-shape kind="ellipse" class="tdot td2"></x-shape><x-shape kind="ellipse" class="tdot td3"></x-shape></div>
+<p class="ln" style="--i:1"><span class="cm">.claude/skills/</span></p>
+<p class="ln" style="--i:2">└─ weekly-report/</p>
+<p class="ln" style="--i:3">&#160;&#160;&#160;├─ <span class="kw">SKILL.md</span></p>
+<p class="ln" style="--i:4">&#160;&#160;&#160;└─ template.md</p>
+<p class="ln" style="--i:5"><span class="cm">---</span></p>
+<p class="ln" style="--i:6"><span class="ps">name:</span> weekly-report</p>
+<p class="ln" style="--i:7"><span class="ps">description:</span> 整理本週 Notion 任務成週報</p>
+<p class="ln" style="--i:8"><span class="cm">---</span></p>
+<p class="ln" style="--i:9">1. 查詢本週狀態為「已完成」的任務</p>
+<p class="ln" style="--i:10">2. 依專案分組，每項一句摘要</p>
+<p class="ln" style="--i:11">3. 套用 template.md 輸出週報</p>
+</div>
+</div>
+<aside>Skill 本身就是一份 Markdown 說明書。上面的 name、description 是給 Claude 判斷「什麼時候該用」，下面是步驟。放在專案的 .claude/skills 就只有這個專案能用；放在個人資料夾 ~/.claude/skills 則每個專案都能用。右邊範例是虛構的週報技能，用來說明結構。</aside>
+</section>

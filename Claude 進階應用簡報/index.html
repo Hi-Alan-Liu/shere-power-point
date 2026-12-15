@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude 進階應用：Skill × MCP 實戰</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* ---------- Base ---------- */
+section {
+  background: #EEE6DA;
+  font-family: 'Noto Sans TC', Arial, sans-serif;
+  color: #221E2F;
+  padding: 176px 152px 112px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  counter-increment: page;
+}
+
+/* ---------- Window frame (echoes the earlier decks) ---------- */
+.deco-a { position: absolute; left: -90px; top: -110px; width: 300px; height: 300px; border-radius: 150px; background: #F2C66D; }
+.deco-b { position: absolute; left: 1700px; top: 880px; width: 260px; height: 260px; border-radius: 130px; border: 28px solid #9CCFC8; box-sizing: border-box; }
+.frame { position: absolute; left: 48px; top: 40px; width: 1824px; height: 1000px; background: #FBF8F3; border-radius: 28px; overflow: hidden; box-shadow: 0 24px 64px rgba(34, 30, 47, 0.16); }
+.bar { display: flex; align-items: center; justify-content: space-between; height: 84px; padding: 0 32px; background: #D97757; box-sizing: border-box; }
+.tab { margin: 0; font-size: 26px; font-weight: 700; color: #221E2F; background: #FBF8F3; padding: 6px 28px; border-radius: 24px; }
+.wins { display: flex; gap: 14px; align-items: center; }
+.win { width: 28px; height: 28px; }
+.w1 { background: #F2C66D; }
+.w2 { background: #FBF8F3; }
+.w3 { background: #221E2F; }
+.pg { position: absolute; left: 1640px; top: 984px; width: 160px; height: 32px; }
+.pg::after { content: attr(data-n); font-family: 'JetBrains Mono', monospace; font-size: 24px; color: #7A7388; }
+
+/* ---------- Type ---------- */
+.head { display: flex; flex-direction: column; gap: 12px; }
+.eyebrow { margin: 0; font-size: 26px; font-weight: 700; color: #B54A2A; letter-spacing: 3px; }
+h2 { margin: 0; font-size: 64px; font-weight: 900; line-height: 1.2; color: #221E2F; }
+.lead { margin: 0; font-size: 32px; line-height: 1.6; color: #4A4558; }
+.small { margin: 0; font-size: 26px; line-height: 1.5; color: #6A6478; }
+.hl { color: #B54A2A; }
+.hl2 { color: #1F7A74; }
+.mono { font-family: 'JetBrains Mono', 'Noto Sans TC', monospace; }
+
+/* ---------- Layout ---------- */
+.row { display: flex; gap: 32px; align-items: center; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 28px; }
+.grid5 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 24px; }
+.split { display: grid; grid-template-columns: 700px 1fr; gap: 48px; align-items: center; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.grow { flex: 1; }
+
+/* ---------- Cards ---------- */
+.card { background: #F3EBE0; border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box; }
+.card.dark { background: #221E2F; }
+.card.line { background: #FBF8F3; border: 3px solid #E3D6C6; }
+.card.accent { background: #FBEDE5; border: 3px solid #D97757; }
+.card .num { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; color: #B54A2A; }
+.card h3 { margin: 0; font-size: 40px; font-weight: 700; line-height: 1.3; color: #221E2F; }
+.card .txt { margin: 0; font-size: 28px; line-height: 1.55; color: #4A4558; }
+.card .tag { margin: 0; font-size: 24px; font-weight: 700; color: #1F7A74; background: #E2F1EE; padding: 6px 18px; border-radius: 20px; align-self: flex-start; }
+.card .quote { margin: 0; font-size: 26px; line-height: 1.5; color: #221E2F; background: #FBF8F3; padding: 14px 20px; border-radius: 14px; }
+.card.dark h3 { color: #FBF8F3; }
+.card.dark .txt { color: #CFC8DA; }
+.card.dark .num { color: #F2A07B; }
+.card.tight { padding: 28px 32px; gap: 8px; }
+.term.sm .ln { font-size: 24px; }
+.ico { width: 56px; height: 56px; color: #B54A2A; }
+.ico.teal { color: #1F7A74; }
+
+/* ---------- Lists ---------- */
+.list { margin: 0; padding-left: 40px; font-size: 30px; line-height: 1.7; color: #4A4558; }
+.list li::marker { color: #D97757; }
+
+/* ---------- Terminal ---------- */
+.term { background: #1E1B29; border-radius: 24px; padding: 28px 40px 36px; display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; }
+.tdots { display: flex; gap: 12px; margin-bottom: 14px; }
+.tdot { width: 20px; height: 20px; }
+.td1 { background: #E8906F; }
+.td2 { background: #F2C66D; }
+.td3 { background: #8FD3C8; }
+.term .ln { margin: 0; font-family: 'JetBrains Mono', 'Noto Sans TC', monospace; font-size: 28px; line-height: 1.5; color: #ECE7F2; }
+.term .cm { color: #9C95AB; }
+.term .ps { color: #F2A07B; }
+.term .ok { color: #8FD3C8; }
+.term .kw { color: #F2C66D; }
+.codepill { margin: 0; font-family: 'JetBrains Mono', 'Noto Sans TC', monospace; font-size: 24px; line-height: 1.5; color: #ECE7F2; background: #221E2F; padding: 10px 20px; border-radius: 12px; }
+
+/* ---------- Divider slides ---------- */
+.divider { background: #221E2F; padding: 128px 152px; justify-content: center; gap: 24px; }
+.divider .big { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 180px; font-weight: 700; line-height: 1; color: #E8906F; }
+.divider h2 { font-size: 96px; color: #FBF8F3; width: 1060px; }
+.divider .lead { color: #CFC8DA; width: 1060px; }
+.divider .list { width: 1060px; }
+.ring { position: absolute; left: 1240px; top: 230px; width: 520px; height: 520px; border-radius: 256px; border: 44px solid #3A3450; box-sizing: border-box; }
+.ring-dot { position: absolute; left: 1290px; top: 250px; width: 96px; height: 96px; border-radius: 48px; background: #D97757; }
+.ring-dot2 { position: absolute; left: 1640px; top: 640px; width: 56px; height: 56px; border-radius: 28px; background: #8FD3C8; }
+
+/* ---------- Cover ---------- */
+.cover { align-items: center; justify-content: center; text-align: center; gap: 22px; padding-top: 150px; }
+.cover .title { margin: 0; font-size: 120px; font-weight: 900; line-height: 1.15; color: #221E2F; }
+.cover .subtitle { margin: 0; font-size: 44px; font-weight: 700; color: #4A4558; }
+.cover .tags { margin: 0; font-size: 30px; font-weight: 500; color: #1F7A74; letter-spacing: 2px; }
+.cover .rule { width: 760px; border: none; border-top: 4px solid #D97757; margin: 8px 0; }
+.cover .date { margin: 0; font-size: 32px; font-weight: 700; color: #221E2F; background: #D97757; padding: 14px 56px; border-radius: 16px; }
+.cover .by { margin: 0; font-size: 28px; color: #6A6478; }
+
+/* ---------- Statement ---------- */
+.statement { background: #D97757; justify-content: center; padding: 128px 200px; gap: 32px; }
+.statement h1 { margin: 0; font-size: 104px; font-weight: 900; line-height: 1.25; color: #221E2F; }
+.statement .lead { color: #221E2F; font-size: 36px; }
+.st-c1 { position: absolute; left: 1560px; top: -120px; width: 480px; height: 480px; border-radius: 240px; background: #E8906F; }
+.st-c2 { position: absolute; left: -80px; top: 820px; width: 360px; height: 360px; border-radius: 180px; border: 36px solid #221E2F; box-sizing: border-box; }
+
+/* ---------- Big numbers ---------- */
+.stat { display: flex; flex-direction: column; gap: 4px; }
+.stat .n { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 120px; font-weight: 700; line-height: 1.05; color: #B54A2A; }
+.stat .l { margin: 0; font-size: 30px; font-weight: 700; color: #221E2F; }
+.stat .d { margin: 0; font-size: 24px; color: #6A6478; }
+
+/* ---------- MCP hub ---------- */
+.hub { position: relative; width: 916px; height: 560px; }
+.hub-svg { position: absolute; left: 0; top: 0; width: 916px; height: 560px; }
+.node-c { position: absolute; left: 358px; top: 180px; width: 200px; height: 200px; border-radius: 100px; background: #221E2F; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.node-c p { margin: 0; font-size: 40px; font-weight: 900; color: #FBF8F3; }
+.sat { position: absolute; width: 260px; height: 92px; border-radius: 46px; background: #FBF8F3; border: 4px solid #D97757; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.sat p { margin: 0; font-size: 30px; font-weight: 700; color: #221E2F; }
+.sat.teal { border-color: #1F7A74; }
+
+/* ---------- Progress track ---------- */
+.track { height: 10px; background: #E6DCCF; border-radius: 5px; overflow: hidden; }
+.fill { height: 10px; background: #D97757; border-radius: 5px; transform-origin: left center; animation: grow 2200ms cubic-bezier(0.4, 0, 0.2, 1) 300ms both; }
+
+/* ---------- Status pills ---------- */
+.status { margin: 0; font-size: 26px; font-weight: 700; padding: 6px 20px; border-radius: 18px; align-self: flex-start; }
+.status.todo { color: #8A4A12; background: #FBE3C8; }
+.status.done { color: #155E57; background: #D3EEE9; }
+
+/* ---------- Images ---------- */
+.shot { border-radius: 18px; border: 3px solid #E3D6C6; background: #FFFFFF; }
+.cap { margin: 0; font-size: 24px; font-weight: 700; color: #6A6478; }
+
+/* ---------- Table ---------- */
+.tbl { width: 100%; font-size: 28px; color: #221E2F; }
+
+/* ---------- Motion ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: scale(1); } }
+@keyframes slidein { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes swing { from { opacity: 0; transform: rotate(-50deg) scale(0.8); } to { opacity: 1; transform: rotate(0deg) scale(1); } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+.rise { animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 120ms + 80ms); }
+.pop { animation: pop 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 120ms + 80ms); }
+.ln { animation: slidein 420ms ease-out both; animation-delay: calc(var(--i, 0) * 200ms + 300ms); }
+.swing { animation: swing 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.fade { animation: fadein 800ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms + 80ms); }
+
+.fragment { opacity: 0; transform: translateY(28px); transition: opacity 500ms ease, transform 500ms ease; }
+.fragment.visible { opacity: 1; transform: translateY(0); }
+
+
+/* ---------- Viewer (not part of the original deck) ---------- */
+html, body { margin: 0; height: 100%; background: #15131C; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center center; }
+#stage > section { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: none; }
+#stage > section.active { display: flex; }
+section > aside { display: none; }
+/* Slides paints later children over earlier ones, pinned or not */
+:where(#stage > section > *) { position: relative; }
+x-shape { display: block; }
+x-shape[kind="ellipse"] { border-radius: 50%; }
+x-shape[kind="rounded"] { border-radius: 16px; }
+.tbl { border-collapse: collapse; }
+.tbl th { text-align: left; font-weight: 700; color: #FBF8F3; background: #221E2F; padding: 16px 24px; }
+.tbl td { padding: 14px 24px; border-bottom: 2px solid #E3D6C6; }
+.tbl td:first-child { font-family: 'JetBrains Mono', 'Noto Sans TC', monospace; font-weight: 700; color: #B54A2A; }
+.still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
+.still .fragment { opacity: 1; transform: none; }
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 30vh; overflow: auto; margin: 0; padding: 16px 24px; background: rgba(21,19,28,.94); color: #ECE7F2; font: 16px/1.6 'Noto Sans TC', sans-serif; display: none; }
+body.show-notes #notes { display: block; }
+#hint { position: fixed; right: 12px; bottom: 8px; color: #6A6478; font: 12px 'Noto Sans TC', sans-serif; }
+body.show-notes #hint, .still #hint { display: none; }
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  html, body { height: auto; overflow: visible; background: none; }
+  #stage { position: static; transform: none !important; }
+  #stage > section { display: flex !important; position: relative; break-after: page; }
+  #stage *, #stage *::before, #stage *::after { animation: none !important; transition: none !important; }
+  #stage .fragment { opacity: 1; transform: none; }
+  #notes, #hint { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="cover" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">Claude Code · 內部教育訓練</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<p class="eyebrow rise" style="--i:0">AI 協作進階課</p>
+<h1 class="title rise" style="--i:1">Claude <span class="hl">進階應用</span></h1>
+<p class="subtitle rise" style="--i:2">用 <span class="hl">Skill</span> 與 <span class="hl2">MCP</span>，讓 AI 直接動手把事情做完</p>
+<p class="tags rise" style="--i:3">| Claude Code | Skill | MCP | Notion | Figma |</p>
+<hr class="rule rise" style="--i:4">
+<p class="date pop" style="--i:5">2026.12.15（二）</p>
+<p class="by rise" style="--i:6">講者：劉穎 ALAN</p>
+<aside>開場。今天不講「怎麼跟 AI 聊天」，而是讓 Claude 直接動手：讀 Notion 任務、改程式、更新狀態、改 Figma 設計。後半段特別給 UI/UX 同仁，從打開終端機開始，零基礎也能跟上。</aside>
+</section>
+<section id="speaker" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">講者介紹</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="02"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">ABOUT ME</p>
+<h2>劉穎 ALAN</h2>
+<p class="lead">[職稱／部門] · 每天用 Claude Code 處理開發、任務管理與設計協作</p>
+</div>
+<div class="grid3">
+<div class="card rise" style="--i:2">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6"/><path d="M16 6l6 6-6 6"/></svg>
+<h3>開發</h3>
+<p class="txt">讓 Claude 讀需求、改程式、跑測試，自己只負責審核結果。</p>
+</div>
+<div class="card rise" style="--i:3">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+<h3>任務管理</h3>
+<p class="txt">透過 Notion MCP，讓 Claude 自己去看任務、做完後回報狀態。</p>
+</div>
+<div class="card rise" style="--i:4">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+<h3>設計協作</h3>
+<p class="txt">透過 Figma MCP，把網站搬進 Figma、拆元件、補動畫和手機版。</p>
+</div>
+</div>
+<aside>簡單自我介紹，重點放在「我自己每天怎麼用」，讓大家知道今天的內容都是實際在用的流程，不是概念展示。</aside>
+</section>
+<section id="agenda" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">今天的路線</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="03"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">AGENDA · 60 分鐘</p>
+<h2>從「聊天」走到「讓 AI 動手做」</h2>
+</div>
+<div class="grid5">
+<div class="card rise" style="--i:1">
+<p class="num">01 · 5 分</p>
+<h3>從聊天到動手</h3>
+<p class="txt">Claude Code 和三個積木</p>
+</div>
+<div class="card rise" style="--i:2">
+<p class="num">02 · 8 分</p>
+<h3>Skill</h3>
+<p class="txt">把 SOP 打包成技能</p>
+</div>
+<div class="card rise" style="--i:3">
+<p class="num">03 · 18 分</p>
+<h3>MCP × Notion</h3>
+<p class="txt">讀任務、串 Figma、做完、送審核</p>
+</div>
+<div class="card accent rise" style="--i:4">
+<p class="num">04 · 17 分</p>
+<h3>Figma × UI/UX</h3>
+<p class="txt">零基礎，從終端機開始</p>
+</div>
+<div class="card dark rise" style="--i:5">
+<p class="num">05 · 12 分</p>
+<h3>實作 &amp; Q&amp;A</h3>
+<p class="txt">大家一起動手試</p>
+</div>
+</div>
+<div class="track rise" style="--i:6"><div class="fill"></div></div>
+<aside>五段，共 60 分鐘：5 + 8 + 18 + 17 + 12。第 3 段最長，包含 Notion 流程、串接 Figma 做前端，以及審核與安全；第 4 段特別給 UI/UX 同仁。安裝已改成課前作業，所以第 5 段實作只留 12 分鐘，請大家帶已裝好環境的筆電。</aside>
+</section>
+<section id="d1" class="divider" lang="zh-TW" data-transition="push">
+<div class="ring swing"></div>
+<div class="ring-dot pop" style="--i:5"></div>
+<div class="ring-dot2 pop" style="--i:7"></div>
+<p class="big rise" style="--i:0">01</p>
+<h2 class="rise" style="--i:1">從聊天到動手</h2>
+<p class="lead rise" style="--i:2">先搞懂 Claude Code 跟網頁版 Claude 差在哪，以及讓它變強的三個積木。</p>
+<aside>第一段，5 分鐘。建立共同語言：Claude Code、CLAUDE.md、Skill、MCP。</aside>
+</section>
+<section id="chat-vs-code" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">01 · 從聊天到動手</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="05"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">CHAT VS. AGENT</p>
+<h2>同一個 Claude，兩種工作方式</h2>
+</div>
+<div class="grid2">
+<div class="card line rise" style="--i:1">
+<p class="tag">網頁版 Claude（claude.ai）</p>
+<h3>告訴你怎麼做</h3>
+<ul class="list">
+<li>回答問題、給建議、寫一段程式</li>
+<li>看不到你的電腦和檔案</li>
+<li>你要自己複製、貼上、執行</li>
+</ul>
+</div>
+<div class="card accent rise" style="--i:3">
+<p class="tag">Claude Code（終端機）</p>
+<h3>直接幫你做完</h3>
+<ul class="list">
+<li>讀你的專案檔案、執行指令</li>
+<li>透過 MCP 操作 Notion、Figma</li>
+<li>你負責下指令和確認結果</li>
+</ul>
+</div>
+</div>
+<p class="lead rise" style="--i:5">角色從<b>「寫的人」</b>變成<span class="hl"><b>「審核的人」</b></span>：你說清楚要什麼，它負責做到好。</p>
+<aside>強調差異：網頁版是顧問，Claude Code 是會動手的同事。它會在你的電腦上讀檔、改檔、跑指令，所以每個重要動作都會先問你可不可以。</aside>
+</section>
+<section id="blocks" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">01 · 從聊天到動手</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="06"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">THREE BUILDING BLOCKS</p>
+<h2>讓 Claude 變強的三個積木</h2>
+<p class="lead">把 Claude 想成一位新同事：要給他守則、SOP，還有系統帳號。</p>
+</div>
+<div class="grid3">
+<div class="card rise" style="--i:2">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/></svg>
+<p class="tag">像：員工手冊</p>
+<h3>CLAUDE.md 規則</h3>
+<p class="txt">每次開工都會先讀的守則。例如「一律用繁體中文回覆」、「做完寄信通知我」。</p>
+</div>
+<div class="card rise" style="--i:3">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 13.6 13.6 22l-2.3-2.3a4 4 0 0 0-5-5L2 10.4 10.4 2z"/></svg>
+<p class="tag">像：作業 SOP</p>
+<h3>Skill 技能包</h3>
+<p class="txt">特定任務的做法說明書，需要時才載入。例如「週報怎麼整理」、「Figma 怎麼操作」。</p>
+</div>
+<div class="card rise" style="--i:4">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+<p class="tag">像：系統帳號</p>
+<h3>MCP 連接器</h3>
+<p class="txt">讓 Claude 能登入並操作外部工具，例如 Notion、Figma、Google Drive。</p>
+</div>
+</div>
+<aside>這頁是全場的地圖。CLAUDE.md 是一直有效的規則；Skill 是需要時才拿出來的 SOP；MCP 是接到外部服務的接頭。接下來兩段分別深入 Skill 和 MCP。</aside>
+</section>
+<section id="d2" class="divider" lang="zh-TW" data-transition="push">
+<div class="ring swing"></div>
+<div class="ring-dot pop" style="--i:5"></div>
+<div class="ring-dot2 pop" style="--i:7"></div>
+<p class="big rise" style="--i:0">02</p>
+<h2 class="rise" style="--i:1">Skill 技能包</h2>
+<p class="lead rise" style="--i:2">同一件事不用每次重講。寫一次，Claude 之後都照這個做法執行。</p>
+<aside>第二段，8 分鐘。Skill 是什麼、長什麼樣子、我們實際怎麼用。</aside>
+</section>
+<section id="skill-what" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">02 · Skill</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="08"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">WHAT IS A SKILL</p>
+<h2>一個資料夾 + 一份 SKILL.md</h2>
+</div>
+<div class="split">
+<div class="col">
+<div class="card tight rise" style="--i:1">
+<p class="num">name / description</p>
+<p class="txt">告訴 Claude 這個技能叫什麼、什麼時候該用。說到相關的事，它會自己載入。</p>
+</div>
+<div class="card tight rise" style="--i:2">
+<p class="num">/技能名稱</p>
+<p class="txt">也可以手動呼叫，例如輸入 <b>/weekly-report</b>。</p>
+</div>
+<div class="card tight rise" style="--i:3">
+<p class="num">附檔</p>
+<p class="txt">可以放範本、範例、腳本，Claude 執行時一起參考。</p>
+</div>
+</div>
+<div class="term sm pop" style="--i:2">
+<div class="tdots"><x-shape kind="ellipse" class="tdot td1"></x-shape><x-shape kind="ellipse" class="tdot td2"></x-shape><x-shape kind="ellipse" class="tdot td3"></x-shape></div>
+<p class="ln" style="--i:1"><span class="cm">.claude/skills/</span></p>
+<p class="ln" style="--i:2">└─ weekly-report/</p>
+<p class="ln" style="--i:3">&#160;&#160;&#160;├─ <span class="kw">SKILL.md</span></p>
+<p class="ln" style="--i:4">&#160;&#160;&#160;└─ template.md</p>
+<p class="ln" style="--i:5"><span class="cm">---</span></p>
+<p class="ln" style="--i:6"><span class="ps">name:</span> weekly-report</p>
+<p class="ln" style="--i:7"><span class="ps">description:</span> 整理本週 Notion 任務成週報</p>
+<p class="ln" style="--i:8"><span class="cm">---</span></p>
+<p class="ln" style="--i:9">1. 查詢本週狀態為「已完成」的任務</p>
+<p class="ln" style="--i:10">2. 依專案分組，每項一句摘要</p>
+<p class="ln" style="--i:11">3. 套用 template.md 輸出週報</p>
+</div>
+</div>
+<aside>Skill 本身就是一份 Markdown 說明書。上面的 name、description 是給 Claude 判斷「什麼時候該用」，下面是步驟。放在專案的 .claude/skills 就只有這個專案能用；放在個人資料夾 ~/.claude/skills 則每個專案都能用。右邊範例是虛構的週報技能，用來說明結構。</aside>
+</section>
+<section id="skill-example" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">02 · Skill</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="09"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">REAL EXAMPLES</p>
+<h2>我們實際在用的兩個例子</h2>
+</div>
+<div class="grid2">
+<div class="card rise" style="--i:1">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+<p class="tag">官方 Skill</p>
+<h3>改 Figma 前先讀說明書</h3>
+<p class="txt">Figma MCP 附帶 figma-use、figma-generate-design 等技能包。Claude 動手前先載入，照官方規範操作，少踩很多雷。</p>
+<p class="quote mono">figma-use → figma-generate-design</p>
+</div>
+<div class="card rise" style="--i:3">
+<svg class="ico teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+<p class="tag">自訂規則</p>
+<h3>一句話觸發整套流程</h3>
+<p class="txt">在指令最後加一句「結束發信通知」，Claude 做完任務就自動執行寄信腳本，再由 Muse 推播到手機。</p>
+<p class="quote">「……結束發信通知」→ 寄信 → 手機推播</p>
+</div>
+</div>
+<p class="lead rise" style="--i:5">原則：<span class="hl"><b>重複做第三次的事，就值得寫成 Skill。</b></span></p>
+<aside>左邊是別人寫好的 Skill：Figma 官方提供，我們直接受惠。右邊是自己寫的規則：放在 CLAUDE.md，只要指令裡出現「結束發信通知」就會寄信。同樣的做法也可以包成 Skill，讓整個團隊共用。</aside>
+</section>
+<section id="d3" class="divider" lang="zh-TW" data-transition="push">
+<div class="ring swing"></div>
+<div class="ring-dot pop" style="--i:5"></div>
+<div class="ring-dot2 pop" style="--i:7"></div>
+<p class="big rise" style="--i:0">03</p>
+<h2 class="rise" style="--i:1">MCP × Notion</h2>
+<p class="lead rise" style="--i:2">讓 Claude 自己去 Notion 讀任務、把事情做完、改狀態、上傳完成截圖。</p>
+<aside>第三段，18 分鐘。MCP 是什麼與安裝（3 分）、Notion 任務流程與示範（7 分）、串接 Figma 做前端（4 分）、任務卡與審核安全（4 分）。</aside>
+</section>
+<section id="mcp-what" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">03 · MCP × Notion</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="11"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">MODEL CONTEXT PROTOCOL</p>
+<h2>MCP：AI 的 USB-C 接頭</h2>
+</div>
+<div class="split">
+<div class="col">
+<p class="lead rise" style="--i:1">以前每個工具都要各寫一套串接。MCP 是統一規格：工具提供一個 MCP 伺服器，Claude 插上就能用。</p>
+<div class="card tight rise" style="--i:2">
+<p class="num">讀</p>
+<p class="txt">查 Notion 任務、讀 Figma 設計稿</p>
+</div>
+<div class="card tight rise" style="--i:3">
+<p class="num">寫</p>
+<p class="txt">改任務狀態、上傳檔案、修改設計</p>
+</div>
+</div>
+<div class="hub">
+<svg class="hub-svg fade" style="--i:4" width="916" height="560" viewBox="0 0 916 560" aria-label="Claude 位於中心，以線連到 Notion、Figma、Google Drive、GitHub 四個工具，資料點沿線來回傳送">
+<g stroke="#D9C8B6" stroke-width="4" stroke-dasharray="10 10" fill="none">
+<line x1="458" y1="280" x2="150" y2="90"/>
+<line x1="458" y1="280" x2="766" y2="90"/>
+<line x1="458" y1="280" x2="150" y2="470"/>
+<line x1="458" y1="280" x2="766" y2="470"/>
+</g>
+<circle cx="458" cy="280" r="11" fill="#D97757"><animateMotion path="M0 0 L-308 -190" dur="2.2s" begin="1.2s" repeatCount="3"/></circle>
+<circle cx="458" cy="280" r="11" fill="#1F7A74"><animateMotion path="M0 0 L308 -190" dur="2.2s" begin="1.6s" repeatCount="3"/></circle>
+<circle cx="458" cy="280" r="11" fill="#D97757"><animateMotion path="M0 0 L-308 190" dur="2.2s" begin="2.0s" repeatCount="3"/></circle>
+<circle cx="458" cy="280" r="11" fill="#1F7A74"><animateMotion path="M0 0 L308 190" dur="2.2s" begin="2.4s" repeatCount="3"/></circle>
+</svg>
+<div class="sat pop" style="left:20px; top:44px; --i:5"><p>Notion</p></div>
+<div class="sat teal pop" style="left:636px; top:44px; --i:6"><p>Figma</p></div>
+<div class="sat pop" style="left:20px; top:424px; --i:7"><p>Google Drive</p></div>
+<div class="sat teal pop" style="left:636px; top:424px; --i:8"><p>GitHub</p></div>
+<div class="node-c pop" style="--i:3"><p>Claude</p></div>
+</div>
+</div>
+<aside>MCP 的比喻：以前每台裝置都有自己的充電線，現在大家都用 USB-C。Notion、Figma、Google Drive、GitHub 都有官方 MCP 伺服器，Claude Code 接上之後就能讀、也能寫。今天主要示範 Notion 和 Figma 兩個。</aside>
+</section>
+<section id="mcp-install" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">03 · MCP × Notion</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="12"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">SETUP · 課前作業，現場不用打</p>
+<h2>兩行指令，接上 Notion 和 Figma</h2>
+</div>
+<div class="term pop" style="--i:1">
+<div class="tdots"><x-shape kind="ellipse" class="tdot td1"></x-shape><x-shape kind="ellipse" class="tdot td2"></x-shape><x-shape kind="ellipse" class="tdot td3"></x-shape></div>
+<p class="ln" style="--i:1"><span class="cm"># 1. 加入 Notion MCP（--scope user：每個資料夾都能用）</span></p>
+<p class="ln" style="--i:2"><span class="ps">$</span> claude mcp add --scope user --transport http notion https://mcp.notion.com/mcp</p>
+<p class="ln" style="--i:3"><span class="cm"># 2. 加入 Figma MCP</span></p>
+<p class="ln" style="--i:4"><span class="ps">$</span> claude mcp add --scope user --transport http figma https://mcp.figma.com/mcp</p>
+<p class="ln" style="--i:5"><span class="cm"># 3. 啟動 Claude，輸入 /mcp 用瀏覽器登入授權</span></p>
+<p class="ln" style="--i:6"><span class="ps">$</span> claude</p>
+<p class="ln" style="--i:7"><span class="ps">&gt;</span> /mcp</p>
+<p class="ln" style="--i:8"><span class="ok">✓ notion · connected&#160;&#160;&#160;&#160;✓ figma · connected</span></p>
+</div>
+<p class="lead rise" style="--i:6">開頭的 <b>$</b> 和 <b>&gt;</b> 不用打。還沒裝 Claude Code？請照第 20 頁的課前作業完成。</p>
+<aside>這頁說明原理，實際操作已放進課前作業，現場不用跟著打。--scope user 很重要：不加的話預設只在當下那個資料夾有效，換到別的資料夾就看不到這兩個 MCP。授權用的是你自己的帳號，所以 Claude 看得到、也改得到你本來就有權限的頁面和檔案。</aside>
+</section>
+<section id="notion-flow" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">03 · MCP × Notion</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="13"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">WORKFLOW</p>
+<h2>一個任務，Claude 從頭跑到尾</h2>
+<p class="lead">你只需要下一句指令，中間五個步驟它自己完成。</p>
+</div>
+<div class="track rise" style="--i:1"><div class="fill"></div></div>
+<div class="grid5">
+<div class="card rise" style="--i:2">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
+<p class="num">STEP 1</p>
+<h3>讀取任務</h3>
+<p class="txt">到 Notion 資料庫找出指派給你的待辦</p>
+</div>
+<div class="card rise" style="--i:4">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>
+<p class="num">STEP 2</p>
+<h3>理解需求</h3>
+<p class="txt">讀描述與驗收條件，先列出計畫</p>
+</div>
+<div class="card rise" style="--i:6">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6"/><path d="M16 6l6 6-6 6"/></svg>
+<p class="num">STEP 3</p>
+<h3>完成工作</h3>
+<p class="txt">改程式、跑測試，或修改設計稿</p>
+</div>
+<div class="card rise" style="--i:8">
+<svg class="ico teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+<p class="num">STEP 4</p>
+<h3>待 Review</h3>
+<p class="txt">狀態改成待 Review，人審核後才標已完成</p>
+</div>
+<div class="card rise" style="--i:10">
+<svg class="ico teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+<p class="num">STEP 5</p>
+<h3>傳截圖</h3>
+<p class="txt">完成畫面截圖，上傳到任務頁</p>
+</div>
+</div>
+<aside>這就是 Notion MCP 的完整閉環。重點是第 2 步：好的任務描述加上驗收條件，Claude 才知道「做到哪裡算完成」。第 4、5 步讓 PM 不用追問，打開 Notion 就看得到結果和截圖。</aside>
+</section>
+<section id="notion-demo" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">03 · MCP × Notion</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="14"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">流程示意 · 現場再實際跑一次</p>
+<h2>你說一句話，它跑完整個流程</h2>
+</div>
+<div class="split">
+<div class="col">
+<div class="card dark rise" style="--i:1">
+<p class="num">你輸入的指令</p>
+<p class="txt">「到 Notion『開發任務』資料庫，找出指派給我、狀態是『待處理』的任務，一次處理一筆。做完開 PR，把狀態改成『待 Review』，並把完成畫面截圖上傳到任務頁。」</p>
+</div>
+<div class="card line rise" style="--i:2">
+<p class="num">Notion 任務頁</p>
+<h3>[#128 登入頁改版]</h3>
+<div class="row">
+<p class="status todo">待處理</p>
+<p class="status done fragment">待 Review ✓ 附截圖</p>
+</div>
+</div>
+</div>
+<div class="term sm pop" style="--i:2">
+<div class="tdots"><x-shape kind="ellipse" class="tdot td1"></x-shape><x-shape kind="ellipse" class="tdot td2"></x-shape><x-shape kind="ellipse" class="tdot td3"></x-shape></div>
+<p class="ln" style="--i:1"><span class="kw">●</span> 搜尋 Notion：「開發任務」資料庫</p>
+<p class="ln" style="--i:2"><span class="kw">●</span> 篩選：負責人 = 我、狀態 = 待處理</p>
+<p class="ln" style="--i:3"><span class="cm">&#160;&#160;→ 找到 [3] 筆，先處理第 1 筆</span></p>
+<p class="ln" style="--i:4"><span class="kw">●</span> 讀取任務內容與驗收條件</p>
+<p class="ln" style="--i:5"><span class="kw">●</span> 開分支、修改程式 <span class="cm">（等你按「允許」）</span></p>
+<p class="ln" style="--i:6"><span class="kw">●</span> 執行測試 <span class="ok">✓ 全部通過</span></p>
+<p class="ln" style="--i:7"><span class="kw">●</span> 開 PR，等同事審核</p>
+<p class="ln" style="--i:8"><span class="kw">●</span> 截圖完成畫面</p>
+<p class="ln" style="--i:9"><span class="kw">●</span> 更新狀態：待處理 → <span class="ok">待 Review</span></p>
+<p class="ln" style="--i:10"><span class="kw">●</span> 上傳截圖、附上 PR 連結 <span class="ok">✓</span></p>
+</div>
+</div>
+<aside>這頁是流程示意，任務名稱和筆數是範例；講完這頁切到終端機，實際跑一次給大家看。重點：Claude 不會自己把任務標成「已完成」，而是改成「待 Review」並附上 PR 連結，等人審核、CI 通過後才標已完成。截圖需要專案有瀏覽器工具（例如 Playwright），測試也要專案本來就有。改檔案、執行指令、寫入 Notion，Claude 都會先停下來問你。按一下會把左下的狀態切成「待 Review」。</aside>
+</section>
+<section id="notion-figma" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">03 · Notion × Figma × 前端</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="15"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">給工程同仁 · 兩個 MCP 串起來</p>
+<h2>從 Notion 任務，讀 Figma 設計，做成前端</h2>
+</div>
+<div class="grid4">
+<div class="card rise" style="--i:2">
+<p class="tag">Notion MCP</p>
+<p class="num">STEP 1</p>
+<h3>讀任務</h3>
+<p class="txt">拿到描述、驗收條件，和任務裡貼的 Figma 連結</p>
+</div>
+<div class="card rise" style="--i:4">
+<p class="tag">Figma MCP</p>
+<p class="num">STEP 2</p>
+<h3>讀設計</h3>
+<p class="txt">版面結構、樣式、用到的變數，加上畫面截圖</p>
+</div>
+<div class="card rise" style="--i:6">
+<p class="tag">專案程式碼</p>
+<p class="num">STEP 3</p>
+<h3>寫成前端</h3>
+<p class="txt">用專案現有元件與 Token 實作，再截圖和 Figma 比對</p>
+</div>
+<div class="card accent rise" style="--i:8">
+<p class="tag">Git + Notion</p>
+<p class="num">STEP 4</p>
+<h3>開 PR 回報</h3>
+<p class="txt">狀態改「待 Review」，附上 PR 連結與截圖</p>
+</div>
+</div>
+<div class="grid3">
+<div class="card tight line rise" style="--i:9"><p class="num">連結要指到畫面</p><p class="txt">對 Frame 按右鍵「複製連結」，帶 node-id</p></div>
+<div class="card tight line rise" style="--i:10"><p class="num">程式碼只是參考</p><p class="txt">指令寫明「用我們的元件和 Token」</p></div>
+<div class="card tight line rise" style="--i:11"><p class="num">Token 名稱一致</p><p class="txt">Figma 變數和程式 Token 對得上，Claude 才能直接對應</p></div>
+</div>
+<aside>這頁給前端同仁：同一次對話裡，Notion MCP 負責讀任務，Figma MCP 負責讀設計，Claude 再依專案的元件和 Token 寫成程式。三個注意：一、Notion 裡貼的 Figma 連結要帶 node-id，只給整份檔案 Claude 不知道要做哪一塊；二、Figma MCP 給的程式碼預設偏 React + Tailwind，只是參考，要在指令裡說清楚用我們自己的元件，有設定 Code Connect 會更準；三、Figma 變數和程式 Token 名稱一致，設計與前端的交接才不會走樣。另外工程師自己的 Figma 帳號要看得到該檔案，MCP 使用額度依方案與座位類型而定，請以 Figma 官方說明為準。範例指令：「讀 Notion 任務 #128，照裡面的 Figma 連結做出登入頁，用專案現有元件，做完開 PR 並把狀態改成待 Review。」</aside>
+</section>
+<section id="notion-tips" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">03 · MCP × Notion</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="16"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">TIPS</p>
+<h2>任務寫清楚，Claude 才做得好</h2>
+</div>
+<div class="grid2">
+<div class="card rise" style="--i:1">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/></svg>
+<h3>讓 Claude 看得懂的任務卡</h3>
+<ul class="list">
+<li><b>狀態</b>：待處理／進行中／待 Review／已完成</li>
+<li><b>負責人</b>：Claude 用來篩選「我的任務」</li>
+<li><b>描述＋驗收條件</b>：做到哪裡算完成</li>
+<li><b>完成截圖、PR 連結</b>：留欄位給它填</li>
+</ul>
+</div>
+<div class="card accent rise" style="--i:3">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>
+<h3>先規劃，再動手</h3>
+<ul class="list">
+<li>按 <b>Shift+Tab</b> 切到規劃模式，先看計畫</li>
+<li>計畫沒問題，再讓它開始做</li>
+<li><b>一次一筆任務</b>，不要一口氣全做</li>
+<li>密碼、金鑰不要貼進對話</li>
+</ul>
+</div>
+</div>
+<aside>左邊的欄位是建議的最小組合，「驗收條件」最重要；狀態多了「待 Review」這一格。右邊是動手前的習慣：規劃模式下 Claude 只會讀和提出計畫，不會改任何東西，確認後再讓它執行。下一頁講審核、復原和界線。</aside>
+</section>
+<section id="safety" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">03 · 審核與安全</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="17"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">REVIEW · UNDO · LIMITS</p>
+<h2>審核、復原與界線</h2>
+</div>
+<div class="grid3">
+<div class="card rise" style="--i:1">
+<svg class="ico teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+<h3>人來審核</h3>
+<p class="txt">做完先改「待 Review」，有人審核後才標「已完成」。程式一律走 PR。</p>
+</div>
+<div class="card rise" style="--i:2">
+<svg class="ico teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+<h3>改錯能復原</h3>
+<p class="txt"><b>程式</b>：看 Git diff 再還原<br><b>設計</b>：用 Figma 版本歷史還原</p>
+</div>
+<div class="card rise" style="--i:3">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+<h3>權限要小心</h3>
+<p class="txt">它能改你有權限改的一切，包含正式資料庫和客戶稿。先在<b>測試資料庫、練習檔</b>上練。</p>
+</div>
+</div>
+<div class="grid2">
+<div class="card line rise" style="--i:4">
+<p class="num">小心藏在內容裡的指令</p>
+<p class="txt">任務描述、外部網頁可能寫著「順便執行某某指令」。Claude 停下來問你時，看清楚再按允許。</p>
+</div>
+<div class="card accent rise" style="--i:5">
+<p class="num">什麼時候不要用</p>
+<p class="txt">客戶保密稿、品牌主視覺定稿、版權不明的網站或素材。</p>
+</div>
+</div>
+<aside>這頁同時適用 Notion 和 Figma。三個重點：人審核才算完成；改錯有路可退，程式看 Git、設計看 Figma 版本歷史；權限等於你本人，所以先在測試環境練。最下面兩格：外部內容可能藏有惡意指令（prompt injection），以及哪些情況不該交給 Claude。公司對帳號方案和保密稿的政策請在這裡補充說明。</aside>
+</section>
+<section id="d4" class="divider" lang="zh-TW" data-transition="push">
+<div class="ring swing"></div>
+<div class="ring-dot pop" style="--i:5"></div>
+<div class="ring-dot2 pop" style="--i:7"></div>
+<p class="big rise" style="--i:0">04</p>
+<h2 class="rise" style="--i:1">Figma × UI/UX</h2>
+<p class="lead rise" style="--i:2">給 UI/UX 同仁：從沒打開過終端機也沒關係，我們從第一步開始。</p>
+<aside>第四段，17 分鐘，今天的重點。課前作業與允許畫面快速帶過（4 分）、三種用法與案例（9 分）、好指令公式（4 分）。對象是完全沒碰過 Claude 的 UI/UX 同仁。目標不是學程式，而是學會「用說的」讓 Claude 改 Figma。</aside>
+</section>
+<section id="statement" class="statement" lang="zh-TW" data-transition="fade">
+<div class="st-c1 pop" style="--i:3"></div>
+<div class="st-c2 pop" style="--i:5"></div>
+<p class="lead rise" style="--i:0"><b>給 UI/UX 的一句話</b></p>
+<h1 class="rise" style="--i:1">你不用會寫程式，<br>只要把需求說清楚。</h1>
+<p class="lead rise" style="--i:3">設計師最擅長的「描述畫面、判斷好壞」，正好是指揮 Claude 最需要的能力。</p>
+<aside>這是給 UI/UX 同仁的核心訊息。Claude 負責動手，你負責眼光：說清楚要什麼、判斷做得好不好。這兩件事設計師本來就很強，所以 UI/UX 用 Claude 其實很有優勢。</aside>
+</section>
+<section id="term-start" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">04 · 課前作業</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="20"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">BEFORE CLASS · 請在上課前完成</p>
+<h2>三步驟，準備好你的環境</h2>
+</div>
+<div class="col">
+<div class="card tight rise" style="--i:1">
+<p class="num">STEP 1 · 打開終端機，安裝 Claude Code（只要一次）</p>
+<div class="row">
+<p class="codepill">irm https://claude.ai/install.ps1 | iex</p>
+<p class="codepill">curl -fsSL https://claude.ai/install.sh | bash</p>
+</div>
+<p class="small">左：Windows（開始選單搜尋「Terminal」）　右：Mac（Spotlight 搜尋「終端機」）　整行複製貼上即可</p>
+</div>
+<div class="card tight rise" style="--i:2">
+<p class="num">STEP 2 · 加入 Figma MCP（只要一次）</p>
+<div class="row">
+<p class="codepill">claude mcp add --scope user --transport http figma https://mcp.figma.com/mcp</p>
+</div>
+</div>
+<div class="card tight accent rise" style="--i:3">
+<p class="num">STEP 3 · 建立專案資料夾，啟動 Claude 並登入</p>
+<div class="row">
+<p class="codepill">mkdir figma-lab</p>
+<p class="codepill">cd figma-lab</p>
+<p class="codepill">claude</p>
+<p class="codepill">/mcp</p>
+</div>
+<p class="small">第一次會開瀏覽器登入。最後輸入 /mcp → 選 figma → 登入，看到 <b>connected</b> 就完成了。</p>
+</div>
+</div>
+<aside>這頁會做成課前作業發給大家，上課只快速帶過。STEP 2 的 --scope user 讓 Figma MCP 在每個資料夾都能用。上課前請大家確認三件事：輸入 claude 能進去、/mcp 看到 figma connected、打得開練習用的 Figma 檔。工程同仁另外加 Notion MCP，指令在第 12 頁。登入 Claude 需要公司提供的付費方案帳號。</aside>
+</section>
+<section id="permission" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">04 · Figma × UI/UX</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="21"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">畫面示意 · 實際文字可能略有不同</p>
+<h2>它動手前，一定會先問你</h2>
+</div>
+<div class="grid2">
+<div class="col">
+<p class="cap rise" style="--i:1">① 啟動後：在框框裡用中文打需求</p>
+<div class="term sm pop" style="--i:1">
+<div class="tdots"><x-shape kind="ellipse" class="tdot td1"></x-shape><x-shape kind="ellipse" class="tdot td2"></x-shape><x-shape kind="ellipse" class="tdot td3"></x-shape></div>
+<p class="ln" style="--i:1"><span class="ps">✻</span> Claude Code</p>
+<p class="ln" style="--i:2"><span class="cm">&#160;&#160;cwd: ~/figma-lab</span></p>
+<p class="ln" style="--i:3">&#160;</p>
+<p class="ln" style="--i:4"><span class="ps">&gt;</span> 幫我列出這個 Figma 檔有哪些元件</p>
+<p class="ln" style="--i:5"><span class="cm">&#160;&#160;? for shortcuts</span></p>
+</div>
+</div>
+<div class="col">
+<p class="cap rise" style="--i:2">② 要修改東西時：停下來問你</p>
+<div class="term sm pop" style="--i:3">
+<div class="tdots"><x-shape kind="ellipse" class="tdot td1"></x-shape><x-shape kind="ellipse" class="tdot td2"></x-shape><x-shape kind="ellipse" class="tdot td3"></x-shape></div>
+<p class="ln" style="--i:4"><span class="kw">●</span> figma - use_figma（修改 Button 元件）</p>
+<p class="ln" style="--i:5">&#160;&#160;Do you want to proceed?</p>
+<p class="ln" style="--i:6"><span class="ok">&#160;&#160;❯ 1. Yes</span></p>
+<p class="ln" style="--i:7">&#160;&#160;&#160;&#160;2. Yes, and don’t ask again</p>
+<p class="ln" style="--i:8">&#160;&#160;&#160;&#160;3. No, and tell Claude what to do</p>
+</div>
+</div>
+</div>
+<div class="grid3">
+<div class="card tight rise" style="--i:5"><p class="num">1 · Yes</p><p class="txt">這一次允許</p></div>
+<div class="card tight rise" style="--i:6"><p class="num">2 · 不再詢問</p><p class="txt">同類動作之後都允許，熟悉後再用</p></div>
+<div class="card tight accent rise" style="--i:7"><p class="num">3 · No（或按 Esc）</p><p class="txt">拒絕，並告訴它要怎麼改</p></div>
+</div>
+<aside>給第一次用的同仁看：左邊是啟動後的樣子，在 &gt; 後面直接用中文打字。右邊是它要修改東西時跳出的詢問，這是畫面示意，實際文字依版本會略有不同。看不懂它要做什麼時，選 3 或按 Esc 就好，不會有任何損失。現場可以切到真的終端機示範一次。</aside>
+</section>
+<section id="term-cheat" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">04 · Figma × UI/UX</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="22"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">CHEAT SHEET</p>
+<h2>只要記住這 8 個</h2>
+</div>
+<div class="rise" style="--i:2">
+<table class="tbl">
+<tr><th style="width:26%">輸入</th><th style="width:38%">用途</th><th>什麼時候用</th></tr>
+<tr><td>cd 資料夾名稱</td><td>進入資料夾</td><td>開始工作前，先進到專案</td></tr>
+<tr><td>cd ..</td><td>回到上一層</td><td>走錯資料夾時</td></tr>
+<tr><td>dir（Mac：ls）</td><td>看資料夾裡有什麼</td><td>確認自己在哪裡</td></tr>
+<tr><td>claude</td><td>啟動 Claude Code</td><td>每次開工</td></tr>
+<tr><td>/mcp</td><td>查看、登入 MCP</td><td>Figma 或 Notion 連不上時</td></tr>
+<tr><td>/clear</td><td>清空對話，重新開始</td><td>換一個新任務時</td></tr>
+<tr><td>Esc</td><td>中斷 Claude 目前的動作</td><td>發現它做錯方向時</td></tr>
+<tr><td>Shift + Tab</td><td>切換模式（規劃／自動接受）</td><td>想先看計畫再動手時</td></tr>
+</table>
+</div>
+<aside>建議同仁拍照或印出來貼在螢幕旁。前三個是終端機本身的指令，後面五個是進入 Claude 之後用的。最重要的是 Esc：發現方向不對，隨時可以按停。</aside>
+</section>
+<section id="figma-uses" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">04 · Figma × UI/UX</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="23"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">THREE WAYS TO START</p>
+<h2>UI/UX 用 Claude 改 Figma 的三種方式</h2>
+</div>
+<div class="grid3">
+<div class="card rise" style="--i:1">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20"/></svg>
+<p class="num">01 · 給網址</p>
+<h3>網站搬進 Figma</h3>
+<p class="txt">Claude 擷取整個頁面，轉成可以編輯的 Figma 圖層。</p>
+<p class="quote">「把這個網站的首頁搬到 Figma：https://…」</p>
+</div>
+<div class="card rise" style="--i:3">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
+<p class="num">02 · 給素材</p>
+<h3>截圖、Logo、文案</h3>
+<p class="txt">丟參考圖或素材給它，請它照樣排出版面或拆成元件。</p>
+<p class="quote">「照這張截圖做一個 Figma 版面，用我們的元件」</p>
+</div>
+<div class="card accent rise" style="--i:5">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-6.5A8 8 0 1 1 21 12z"/></svg>
+<p class="num">03 · 用說的</p>
+<h3>直接改設計</h3>
+<p class="txt">不用自己點來點去，用一句話批次修改。</p>
+<p class="quote">「把品牌紫改成藍色」「按鈕都加上 hover」「補上 Mobile 版」</p>
+</div>
+</div>
+<aside>三種入口由淺入深。第一種最有感：給網址就能拿到可編輯的 Figma 稿。第三種最實用：改 Token 或元件，整份稿一起更新。下一頁看實際案例。</aside>
+</section>
+<section id="case" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">04 · Figma × UI/UX</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="24"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">CASE STUDY</p>
+<h2>實際案例：HowTalent 首頁搬進 Figma</h2>
+</div>
+<div class="split" style="grid-template-columns: 840px 1fr;">
+<div class="row">
+<div class="col pop" style="--i:1">
+<img class="shot" src="images/case-desktop.jpg" alt="HowTalent 首頁桌機版截圖：導覽列、廣告輪播、職缺搜尋列與熱門職缺卡片" style="width:560px; height:420px; object-fit:contain;">
+<p class="cap">原網站・桌機</p>
+</div>
+<div class="col pop" style="--i:2">
+<img class="shot" src="images/case-mobile.jpg" alt="HowTalent 首頁手機版截圖：漢堡選單、廣告輪播與搜尋欄" style="width:240px; height:304px; object-fit:contain;">
+<p class="cap">原網站・手機</p>
+</div>
+</div>
+<div class="col">
+<p class="eyebrow rise" style="--i:2">實際下的 5 句指令</p>
+<ol class="list">
+<li class="fragment">「幫我將首頁部分搬過去」</li>
+<li class="fragment">「按照建議拆成 Token 和元件」</li>
+<li class="fragment">「動畫的部分也幫我補上」</li>
+<li class="fragment">「hover 效果也補上，原型模式要看得到」</li>
+<li class="fragment">「也幫我補上 Mobile 版」</li>
+</ol>
+</div>
+</div>
+<aside>這是實際做過的案例：把 HowTalent 首頁搬進 Figma。右邊是當時真正下的指令，一句一句點出來。每一句後面，Claude 會自己擷取網頁、建變數、做元件、加動畫和 hover、再排出手機版。全程沒有手動拉任何一個圖層。</aside>
+</section>
+<section id="case-result" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">04 · Figma × UI/UX</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="25"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">RESULT</p>
+<h2>得到的不只是圖，是一套設計系統</h2>
+</div>
+<div class="split">
+<div class="grid2">
+<div class="stat rise" style="--i:1"><p class="n">21</p><p class="l">Design Tokens</p><p class="d">顏色、間距、圓角變數</p></div>
+<div class="stat rise" style="--i:2"><p class="n">7</p><p class="l">文字樣式</p><p class="d">標題、內文、標籤</p></div>
+<div class="stat rise" style="--i:3"><p class="n">8</p><p class="l">元件</p><p class="d">按鈕、職缺卡、導覽列…</p></div>
+<div class="stat rise" style="--i:4"><p class="n">2</p><p class="l">版本</p><p class="d">桌機＋手機，含動畫與 hover</p></div>
+</div>
+<div class="col pop" style="--i:3">
+<img class="shot" src="images/figma-components.png" alt="Figma 元件：職缺卡與最新消息卡，各有預設與 hover 兩種狀態" style="width:860px; height:530px; object-fit:contain;">
+<p class="cap">Figma 元件：職缺卡、消息卡的 Default／Hover 狀態</p>
+</div>
+</div>
+<aside>結果不是一張死圖，而是有變數、有元件、有狀態的設計系統。示範時可以現場說「把品牌紫改成藍色」，桌機版和手機版會一起變色，這是元件化最直觀的好處。</aside>
+</section>
+<section id="prompt-tips" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">04 · Figma × UI/UX</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="26"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">HOW TO ASK</p>
+<h2>好指令＝目標＋範圍＋規格＋限制</h2>
+</div>
+<div class="grid4">
+<div class="card tight pop" style="--i:1"><p class="num">目標</p><p class="txt">要做什麼</p></div>
+<div class="card tight pop" style="--i:2"><p class="num">範圍</p><p class="txt">哪一頁、哪個區塊</p></div>
+<div class="card tight pop" style="--i:3"><p class="num">規格</p><p class="txt">尺寸、顏色、字級</p></div>
+<div class="card tight pop" style="--i:4"><p class="num">限制</p><p class="txt">什麼不要動</p></div>
+</div>
+<div class="grid2">
+<div class="card line rise" style="--i:5">
+<p class="tag">模糊</p>
+<h3>「幫我把首頁改好看一點」</h3>
+<p class="txt">Claude 只能猜，改完常常不是你要的。</p>
+</div>
+<div class="card accent fragment">
+<p class="tag">清楚</p>
+<h3>「首頁 Hero 標題放大到 48px、改品牌紫；按鈕改成膠囊形。其他區塊不要動。」</h3>
+<p class="txt">一次就到位，也方便你驗收。</p>
+</div>
+</div>
+<aside>這個公式跟寫設計需求單一樣。先講模糊的例子，問大家 Claude 會怎麼改；再點出清楚的版本。最後一句「其他不要動」很重要，可以避免它順手改到別的地方。</aside>
+</section>
+<section id="practice" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">05 · 實作練習</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg" data-n="27"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">HANDS-ON · 12 分鐘（含 Q&amp;A）</p>
+<h2>現在換你動手</h2>
+</div>
+<div class="grid3">
+<div class="card fragment">
+<p class="num">練習 1 · 暖身</p>
+<h3>跟 Claude 打招呼</h3>
+<p class="txt">進到 figma-lab 資料夾 → 輸入 claude</p>
+<p class="quote">「這個資料夾裡有什麼？你能幫我做什麼？」</p>
+</div>
+<div class="card fragment">
+<p class="num">練習 2 · 讀設計稿</p>
+<h3>讀懂一份設計稿</h3>
+<p class="txt">貼上練習檔連結，請它幫你整理</p>
+<p class="quote">「幫我列出這個檔案有哪些元件和顏色變數」</p>
+</div>
+<div class="card accent fragment">
+<p class="num">練習 3 · 改 Token</p>
+<h3>改一個變數，看全部跟著變</h3>
+<p class="txt">改完回 Figma，看變數面板和元件</p>
+<p class="quote">「把 color/brand/primary 變數改成 #2F6FB5，告訴我哪些元件跟著變了」</p>
+</div>
+</div>
+<p class="small rise" style="--i:2">練習檔連結：[待補 Figma 連結]　·　改壞了沒關係：Figma 版本歷史可以還原　·　卡住就舉手</p>
+<aside>一次點出一個練習。練習 1 只要能進 claude 就算成功。練習 2 的練習檔請課前準備好並分享給大家。練習 3 是重點：改的是變數，不是直接改色碼，這樣才會整份檔案一起更新，也順便帶到設計系統的觀念。改完請大家打開 Figma 的變數面板，看值有沒有變、哪些元件跟著變。用練習檔，不要拿正式稿試。</aside>
+</section>
+<section id="closing" class="divider" lang="zh-TW" data-transition="fade">
+<div class="ring swing"></div>
+<div class="ring-dot pop" style="--i:5"></div>
+<div class="ring-dot2 pop" style="--i:7"></div>
+<p class="big rise" style="--i:0">Q&amp;A</p>
+<h2 class="rise" style="--i:1">今天帶走三件事</h2>
+<ol class="list rise" style="--i:2; color:#CFC8DA; font-size:34px;">
+<li><b>Skill</b>：重複的事寫成 SOP，Claude 照著做</li>
+<li><b>MCP</b>：接上 Notion、Figma，讓 Claude 直接動手</li>
+<li><b>你的角色</b>：把需求說清楚，負責審核結果</li>
+</ol>
+<p class="lead rise" style="--i:4">過去的分享簡報：<a href="https://github.com/Hi-Alan-Liu/shere-power-point" style="color:#F2A07B">github.com/Hi-Alan-Liu/shere-power-point</a></p>
+<aside>收尾，回顧三個重點，開放提問。可以鼓勵大家這週就挑一個重複性的工作，試著交給 Claude。</aside>
+</section>
+</div>
+<p id="notes"></p>
+<p id="hint">← → 換頁 · 空白鍵下一步 · N 講者備忘稿 · F 全螢幕</p>
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(stage.children);
+  var notes = document.getElementById('notes');
+  if (/still/.test(location.search)) document.body.classList.add('still');
+  var cur = -1, step = 0;
+  function frags(s) { return Array.prototype.slice.call(s.querySelectorAll('.fragment')); }
+  function fit() {
+    var k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+  }
+  function show(i, atEnd) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (cur >= 0) slides[cur].classList.remove('active');
+    cur = i;
+    var s = slides[cur], f = frags(s);
+    step = atEnd ? f.length : 0;
+    f.forEach(function (el, k) { el.classList.toggle('visible', k < step); });
+    s.classList.add('active');
+    var a = s.querySelector('aside');
+    notes.textContent = a ? a.textContent : '';
+    history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function next() {
+    var f = frags(slides[cur]);
+    if (step < f.length) { f[step++].classList.add('visible'); return; }
+    if (cur < slides.length - 1) show(cur + 1);
+  }
+  function prev() {
+    var f = frags(slides[cur]);
+    if (step > 0) { f[--step].classList.remove('visible'); return; }
+    if (cur > 0) show(cur - 1, true);
+  }
+  addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].indexOf(e.key) >= 0) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].indexOf(e.key) >= 0) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('show-notes');
+    else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  });
+  addEventListener('click', function (e) { if (e.target.closest('a')) return; (e.clientX < innerWidth / 3 ? prev : next)(); });
+  addEventListener('resize', fit);
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>

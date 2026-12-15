@@ -1,0 +1,29 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-11T09:20:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "Claude 進階應用：Skill × MCP 實戰",
+  "cover": "cover",
+  "order": [
+    "cover", "speaker", "agenda",
+    "d1", "chat-vs-code", "blocks",
+    "d2", "skill-what", "skill-example",
+    "d3", "mcp-what", "mcp-install", "notion-flow", "notion-demo", "notion-figma", "notion-tips", "safety",
+    "d4", "statement", "term-start", "permission", "term-cheat", "figma-uses", "case", "case-result", "prompt-tips",
+    "practice", "closing"
+  ],
+  "sections": {
+    "s0": { "description": "開場：主題、講者與今天的路線", "start": "cover" },
+    "s1": { "description": "從聊天到動手：Claude Code 與三個積木", "start": "d1" },
+    "s2": { "description": "Skill：把 SOP 打包成技能", "start": "d2" },
+    "s3": { "description": "MCP × Notion：讀任務、做完、改狀態、上傳截圖", "start": "d3" },
+    "s4": { "description": "Figma × UI/UX：零基礎從終端機開始", "start": "d4" },
+    "s5": { "description": "實作練習與 Q&A", "start": "practice" }
+  },
+  "faces": {
+    "noto-sans-tc": { "family": "Noto Sans TC", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" },
+    "jetbrains-mono": { "family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" }
+  },
+  "designSystems": []
+}

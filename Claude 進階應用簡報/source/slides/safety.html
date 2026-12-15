@@ -1,0 +1,38 @@
+<section id="safety" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">03 · 審核與安全</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">REVIEW · UNDO · LIMITS</p>
+<h2>審核、復原與界線</h2>
+</div>
+<div class="grid3">
+<div class="card rise" style="--i:1">
+<x-icon name="CheckCircle" class="ico teal"></x-icon>
+<h3>人來審核</h3>
+<p class="txt">做完先改「待 Review」，有人審核後才標「已完成」。程式一律走 PR。</p>
+</div>
+<div class="card rise" style="--i:2">
+<x-icon name="Clock" class="ico teal"></x-icon>
+<h3>改錯能復原</h3>
+<p class="txt"><b>程式</b>：看 Git diff 再還原<br><b>設計</b>：用 Figma 版本歷史還原</p>
+</div>
+<div class="card rise" style="--i:3">
+<x-icon name="Lock" class="ico"></x-icon>
+<h3>權限要小心</h3>
+<p class="txt">它能改你有權限改的一切，包含正式資料庫和客戶稿。先在<b>測試資料庫、練習檔</b>上練。</p>
+</div>
+</div>
+<div class="grid2">
+<div class="card line rise" style="--i:4">
+<p class="num">小心藏在內容裡的指令</p>
+<p class="txt">任務描述、外部網頁可能寫著「順便執行某某指令」。Claude 停下來問你時，看清楚再按允許。</p>
+</div>
+<div class="card accent rise" style="--i:5">
+<p class="num">什麼時候不要用</p>
+<p class="txt">客戶保密稿、品牌主視覺定稿、版權不明的網站或素材。</p>
+</div>
+</div>
+<aside>這頁同時適用 Notion 和 Figma。三個重點：人審核才算完成；改錯有路可退，程式看 Git、設計看 Figma 版本歷史；權限等於你本人，所以先在測試環境練。最下面兩格：外部內容可能藏有惡意指令（prompt injection），以及哪些情況不該交給 Claude。公司對帳號方案和保密稿的政策請在這裡補充說明。</aside>
+</section>

@@ -1,0 +1,37 @@
+<section id="term-start" lang="zh-TW" data-transition="fade">
+<div class="deco-a"></div>
+<div class="deco-b"></div>
+<div class="frame"><div class="bar"><p class="tab">04 · 課前作業</p><div class="wins"><x-shape kind="ellipse" class="win w1"></x-shape><x-shape kind="ellipse" class="win w2"></x-shape><x-shape kind="ellipse" class="win w3"></x-shape></div></div></div>
+<div class="pg"></div>
+<div class="head rise" style="--i:0">
+<p class="eyebrow">BEFORE CLASS · 請在上課前完成</p>
+<h2>三步驟，準備好你的環境</h2>
+</div>
+<div class="col">
+<div class="card tight rise" style="--i:1">
+<p class="num">STEP 1 · 打開終端機，安裝 Claude Code（只要一次）</p>
+<div class="row">
+<p class="codepill">irm https://claude.ai/install.ps1 | iex</p>
+<p class="codepill">curl -fsSL https://claude.ai/install.sh | bash</p>
+</div>
+<p class="small">左：Windows（開始選單搜尋「Terminal」）　右：Mac（Spotlight 搜尋「終端機」）　整行複製貼上即可</p>
+</div>
+<div class="card tight rise" style="--i:2">
+<p class="num">STEP 2 · 加入 Figma MCP（只要一次）</p>
+<div class="row">
+<p class="codepill">claude mcp add --scope user --transport http figma https://mcp.figma.com/mcp</p>
+</div>
+</div>
+<div class="card tight accent rise" style="--i:3">
+<p class="num">STEP 3 · 建立專案資料夾，啟動 Claude 並登入</p>
+<div class="row">
+<p class="codepill">mkdir figma-lab</p>
+<p class="codepill">cd figma-lab</p>
+<p class="codepill">claude</p>
+<p class="codepill">/mcp</p>
+</div>
+<p class="small">第一次會開瀏覽器登入。最後輸入 /mcp → 選 figma → 登入，看到 <b>connected</b> 就完成了。</p>
+</div>
+</div>
+<aside>這頁會做成課前作業發給大家，上課只快速帶過。STEP 2 的 --scope user 讓 Figma MCP 在每個資料夾都能用。上課前請大家確認三件事：輸入 claude 能進去、/mcp 看到 figma connected、打得開練習用的 Figma 檔。工程同仁另外加 Notion MCP，指令在第 12 頁。登入 Claude 需要公司提供的付費方案帳號。</aside>
+</section>
